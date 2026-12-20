@@ -3,7 +3,7 @@ extends Area2D
 ## Chaudron de la salle d'alchimie : ouvre l'atelier de fusion quand le joueur est à côté.
 
 @export var radius := 95.0
-@export var prompt_text := "Espace : Atelier de fusion"
+@export var prompt_text := "E : Atelier de fusion"
 
 var _player_near := false
 var _prompt: Label
