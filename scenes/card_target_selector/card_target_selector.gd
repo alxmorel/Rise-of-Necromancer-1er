@@ -7,23 +7,29 @@ const ARC_POINTS := 8
 
 var current_card: CardUI
 var targeting:= false
+## Position de la souris dans le monde, lue dans les événements
+var _mouse_world := Vector2.ZERO
 
 func _ready() -> void:
 	Events.card_aim_started.connect(_on_card_aim_started)
 	Events.card_aim_ended.connect(_on_card_aim_ended)
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouse:
+		_mouse_world = get_canvas_transform().affine_inverse() * (event as InputEventMouse).position
+
 func _process(_delta: float)-> void:
 	if not targeting:
 		return
 	
-	area_2d.position = get_local_mouse_position()
+	area_2d.position = to_local(_mouse_world)
 	card_arc.points = _get_points()
 	
 func _get_points() -> Array:
 	var points := []
 	var start := current_card.global_position
 	start.x += (current_card.size.x / 2)
-	var target := get_local_mouse_position()
+	var target := to_local(_mouse_world)
 	var distance := (target - start)	
 	
 	for i in range (ARC_POINTS):

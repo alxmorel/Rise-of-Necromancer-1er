@@ -1,4 +1,6 @@
 extends CardState
+## Visée d'un ennemi avec la flèche. Glisser-déposer : relâcher sur l'ennemi.
+## Mode clic : cliquer sur l'ennemi. Clic droit ou souris ramenée sur la main : annulation.
 
 func enter() -> void:
 	card_ui.targets.clear()
@@ -7,17 +9,20 @@ func enter() -> void:
 	card_ui.animate_to_position(card_ui.parent.global_position + offset, 0.2)
 	card_ui.drop_point_detector.monitoring = false
 	Events.card_aim_started.emit(card_ui)
-	
+
 func exit() -> void:
 	Events.card_aim_ended.emit(card_ui)
 
 func on_input(event: InputEvent) -> void:
 	var mouse_motion := event is InputEventMouseMotion
-	# Ramener la souris sur la main annule la visée
-	var mouse_at_bottom := card_ui.get_global_mouse_position().y > card_ui.parent.global_position.y
+	var mouse_at_bottom := CardUI.mouse_position.y > card_ui.parent.global_position.y
 
-	if (mouse_motion and mouse_at_bottom) or event.is_action_pressed("left_mouse"):
+	if (mouse_motion and mouse_at_bottom) or event.is_action_pressed("right_mouse"):
 		transition_requested.emit(self, CardState.State.BASE)
-	elif event.is_action_released("left_mouse"):
+	elif event.is_action_pressed("left_mouse"):
+		get_viewport().set_input_as_handled()
+		# En mode clic, cliquer vise ; sinon un clic inattendu annule
+		transition_requested.emit(self, CardState.State.RELEASED if card_ui.click_mode else CardState.State.BASE)
+	elif event.is_action_released("left_mouse") and not card_ui.click_mode:
 		get_viewport().set_input_as_handled()
 		transition_requested.emit(self, CardState.State.RELEASED)

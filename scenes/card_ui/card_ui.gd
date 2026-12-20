@@ -26,6 +26,14 @@ var hover_tween: Tween
 
 ## Carte actuellement agrandie au survol (une seule à la fois)
 static var hovered_card: CardUI
+## Au-delà de cette distance (pixels) depuis le clic, la carte est glissée ;
+## en dessous, c'est un simple clic qui sélectionne la carte (mode clic).
+const DRAG_START_DISTANCE := 8.0
+## Mode clic : la carte suit le curseur après un clic, un second clic la joue
+var click_mode := false
+var press_position := Vector2.ZERO
+## Dernière position connue de la souris (coordonnées de l'écran de jeu), lue dans les événements
+static var mouse_position := Vector2.ZERO
 var playable := true : set = _set_playable
 var disabled := false
 
@@ -65,6 +73,8 @@ func get_visual_rect() -> Rect2:
 	
 	
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouse:
+		mouse_position = event.position
 	card_state_machine.on_input(event)
 	
 	

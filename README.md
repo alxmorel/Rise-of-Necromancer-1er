@@ -16,9 +16,9 @@ se déclenchent dans les hautes herbes.
 | --- | --- |
 | Se déplacer | ZQSD (WASD en QWERTY) ou flèches |
 | Parler à un PNJ / utiliser le chaudron d'alchimie | E (ou Espace) |
-| Jouer une carte | Glisser la carte vers le centre de l'écran, puis viser un ennemi si la carte a une cible |
+| Jouer une carte | Clic sur la carte (n'importe où sur la carte agrandie), puis clic sur l'ennemi visé ou vers le haut de l'écran. Le glisser-déposer marche aussi |
 | Lire une carte | Survoler la carte dans la main (elle s'agrandit) ; clic sur une carte dans les vues de deck |
-| Annuler une carte | Clic droit, ou ramener la souris sur la main |
+| Annuler une carte | Clic droit, ou ramener la souris sur la main pendant la visée |
 | Plein écran / fenêtré | F11 ou Alt+Entrée (ou bouton du menu principal) |
 
 ## Règles en bref
