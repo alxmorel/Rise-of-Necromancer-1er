@@ -7,6 +7,12 @@ signal closed
 
 const PANEL_BG := Color(0.07, 0.05, 0.1, 0.97)
 const PANEL_BORDER := Color(0.55, 0.4, 0.85)
+const CARD_MENU_UI_SCENE := preload("res://scenes/ui/card_menu_ui.tscn")
+const ENTRY_WIDTH := 150
+const MENU_CARD_SIZE := Vector2(130, 190)
+const OK_COLOR := Color(0.55, 1.0, 0.6)
+const INFO_COLOR := Color(0.8, 0.75, 0.9)
+const BLOCKED_COLOR := Color(1.0, 0.55, 0.5)
 
 var pause_game := true
 var panel: PanelContainer
@@ -83,3 +89,58 @@ static func make_label(text: String, size: int = 14, color: Color = Color.WHITE)
 	label.add_theme_font_size_override("font_size", size)
 	label.add_theme_color_override("font_color", color)
 	return label
+
+
+## Carte miniature avec une ligne d'information et un bouton d'action en dessous
+static func make_card_entry(card: Card, info: String, enabled: bool, button_text: String, action: Callable) -> VBoxContainer:
+	var entry := VBoxContainer.new()
+	entry.custom_minimum_size = Vector2(ENTRY_WIDTH, 0)
+	entry.add_theme_constant_override("separation", 6)
+
+	var menu_card := CARD_MENU_UI_SCENE.instantiate() as CardMenuUI
+	menu_card.custom_minimum_size = MENU_CARD_SIZE
+	entry.add_child(menu_card)
+	menu_card.card = card
+	menu_card.show_add_button(false)
+	menu_card.show_remove_button(false)
+
+	var label := make_label(info, 11, INFO_COLOR if enabled else BLOCKED_COLOR)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size = Vector2(ENTRY_WIDTH, 0)
+	entry.add_child(label)
+
+	var button := Button.new()
+	button.text = button_text
+	button.disabled = not enabled
+	button.focus_mode = Control.FOCUS_NONE
+	button.add_theme_font_size_override("font_size", 12)
+	button.pressed.connect(action)
+	entry.add_child(button)
+	return entry
+
+
+## Grille défilante (une par onglet), ajoutée au conteneur donné
+static func make_scroll_grid(parent: Control, tab_title: String, columns: int) -> GridContainer:
+	var scroll := ScrollContainer.new()
+	scroll.name = tab_title
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	parent.add_child(scroll)
+	var margin := MarginContainer.new()
+	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	margin.add_theme_constant_override("margin_left", 8)
+	margin.add_theme_constant_override("margin_top", 14)
+	margin.add_theme_constant_override("margin_right", 16)
+	scroll.add_child(margin)
+	var grid := GridContainer.new()
+	grid.columns = columns
+	grid.add_theme_constant_override("h_separation", 22)
+	grid.add_theme_constant_override("v_separation", 22)
+	margin.add_child(grid)
+	return grid
+
+
+static func clear_children(node: Node) -> void:
+	for child in node.get_children():
+		node.remove_child(child)
+		child.queue_free()

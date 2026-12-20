@@ -9,5 +9,4 @@ func _ready() -> void:
 	assert(dialogue_data and dialogue_data.is_shop_keeper, "ShopKeeper needs DialogueData with is_shop_keeper=true")
 
 func _handle_shop_interaction() -> void:
-	if current_line == 0:
-		shop_opened.emit()
+	shop_opened.emit()

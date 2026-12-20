@@ -29,12 +29,20 @@ func _fit_camera_to_room() -> void:
 		return
 	var rect: Rect2 = map.get_global_transform() * map.get_rect()
 	var view_size: Vector2 = get_viewport_rect().size / camera.zoom
+	# Carte plus grande que l'écran : la caméra reste dedans.
+	# Carte plus petite : la caméra est figée, centrée sur la carte.
 	if rect.size.x >= view_size.x:
 		camera.limit_left = int(ceil(rect.position.x))
 		camera.limit_right = int(floor(rect.end.x))
+	else:
+		camera.limit_left = int(rect.get_center().x - view_size.x / 2.0)
+		camera.limit_right = camera.limit_left + int(ceil(view_size.x))
 	if rect.size.y >= view_size.y:
 		camera.limit_top = int(ceil(rect.position.y))
 		camera.limit_bottom = int(floor(rect.end.y))
+	else:
+		camera.limit_top = int(rect.get_center().y - view_size.y / 2.0)
+		camera.limit_bottom = camera.limit_top + int(ceil(view_size.y))
 
 func _on_dialogue_state_changed(is_in_dialogue: bool) -> void:
 	can_move = !is_in_dialogue

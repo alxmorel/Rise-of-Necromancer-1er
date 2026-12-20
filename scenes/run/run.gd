@@ -10,6 +10,7 @@ const PLAYER_LEVEL_UI := preload("res://scenes/ui/player_level_ui.gd")
 const LEVEL_UP_POPUP := preload("res://scenes/ui/level_up_popup.gd")
 const TALENT_VIEW := preload("res://scenes/ui/talent_view.gd")
 const ATELIER_VIEW := preload("res://scenes/ui/atelier_view.gd")
+const SHOP_VIEW := preload("res://scenes/ui/shop_view.gd")
 
 ## Musiques jouées pendant l'exploration (tirées au hasard, sans relance entre les salles)
 const EXPLORATION_MUSIC: Array[AudioStream] = [
@@ -83,7 +84,7 @@ func _setup_progression_ui() -> void:
 	var level_ui: Control = PLAYER_LEVEL_UI.new()
 	bar_items.add_child(level_ui)
 	bar_items.move_child(level_ui, gold_ui.get_index() + 1)
-	for view_script in [TALENT_VIEW, ATELIER_VIEW, LEVEL_UP_POPUP]:
+	for view_script in [TALENT_VIEW, ATELIER_VIEW, SHOP_VIEW, LEVEL_UP_POPUP]:
 		top_bar.add_child(view_script.new())
 
 
@@ -129,6 +130,7 @@ func _on_battle_won() -> void:
 	var gold := current_battle_stats.roll_gold_reward() if current_battle_stats else FALLBACK_GOLD_REWARD
 	var xp := current_battle_stats.get_xp_reward() if current_battle_stats else BattleStats.DEFAULT_XP
 	reward_scene.show_xp_gain(xp, Progression.progress.level if Progression.progress else 1)
+	Progression.on_battle_won()
 	Progression.add_xp(xp)
 	reward_scene.add_gold_reward(gold)
 	reward_scene.add_card_reward()

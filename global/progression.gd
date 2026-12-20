@@ -31,6 +31,42 @@ const MIN_DECK_SIZE := 5
 ## Une carte rare (ou mieux) est garantie au bout de ce nombre de combats sans
 const RARE_PITY := 8
 
+## --- Boutique ---
+## Prix de base d'une carte au niveau 1 du joueur, selon sa rareté
+const CARD_PRICE := {
+	Card.Rarity.COMMON: 40,
+	Card.Rarity.UNCOMMON: 75,
+	Card.Rarity.RARE: 150,
+	Card.Rarity.EPIC: 350,
+	Card.Rarity.LEGENDARY: 800,
+}
+## Les prix augmentent de 8 % par niveau du joueur
+const PRICE_GROWTH := 0.08
+## Une carte vendue rapporte cette part de son prix (de base), multipliée par 3 par niveau de fusion
+const SELL_RATIO := 0.25
+const SHOP_SLOTS := 5
+## Nouvel arrivage chez le marchand tous les N combats gagnés
+const RESTOCK_BATTLES := 3
+const REROLL_COST := 25
+const ESSENCE_PACK_AMOUNT := 25
+const ESSENCE_PACK_PRICE := 60
+const BOOSTERS := {
+	"standard": {"name": "Booster standard", "price": 100, "cards": 5, "min_rarity": Card.Rarity.COMMON,
+		"best_min_rarity": Card.Rarity.UNCOMMON, "level": 1,
+		"desc": "5 cartes au hasard, dont au moins une peu commune."},
+	"premium": {"name": "Booster premium", "price": 260, "cards": 5, "min_rarity": Card.Rarity.UNCOMMON,
+		"best_min_rarity": Card.Rarity.RARE, "level": 5,
+		"desc": "5 cartes peu communes ou mieux, dont au moins une rare."},
+}
+const BOOSTER_ORDER: Array[String] = ["standard", "premium"]
+const CONSUMABLES := {
+	"potion_soin": {"name": "Potion de soin", "desc": "Rend %d PV en combat.", "amount": 12, "price": 30},
+	"parchemin_pa": {"name": "Parchemin d'énergie", "desc": "+%d PA pour le tour en cours.", "amount": 2, "price": 40},
+	"elixir_garde": {"name": "Élixir de garde", "desc": "+%d Bloc immédiatement.", "amount": 10, "price": 30},
+}
+const CONSUMABLE_ORDER: Array[String] = ["potion_soin", "parchemin_pa", "elixir_garde"]
+const MAX_CONSUMABLE := 5
+
 var progress: PlayerProgress
 var character: CharacterStats
 var run_stats: RunStats
@@ -329,3 +365,238 @@ func register_card_offer(cards: Array[Card]) -> void:
 		progress.battles_since_rare = 0
 	else:
 		progress.battles_since_rare += 1
+
+
+## Tire une carte de la rareté demandée dans la liste ; à défaut, la meilleure rareté
+## inférieure disponible (ou supérieure si une rare est exigée), puis n'importe laquelle.
+func pick_card_of_rarity(pool: Array[Card], rarity: Card.Rarity) -> Card:
+	var candidates := pool.filter(func(card: Card): return card.rarity == rarity)
+	var fallback := rarity as int
+	while candidates.is_empty() and fallback > Card.Rarity.COMMON:
+		fallback -= 1
+		candidates = pool.filter(func(card: Card): return card.rarity == fallback)
+	if rarity >= Card.Rarity.RARE and fallback < Card.Rarity.RARE:
+		var better := pool.filter(func(card: Card): return card.rarity >= Card.Rarity.RARE)
+		if not better.is_empty():
+			candidates = better
+	if candidates.is_empty():
+		candidates = pool
+	return candidates.pick_random() if not candidates.is_empty() else null
+
+
+## Rareté tirée selon les poids de base, au moins min_rarity
+func roll_rarity(min_rarity: Card.Rarity = Card.Rarity.COMMON) -> Card.Rarity:
+	var weights := RunStats.new().get_rarity_weights()
+	var total := 0.0
+	for rarity: Card.Rarity in weights:
+		if rarity >= min_rarity:
+			total += weights[rarity]
+	var roll := randf_range(0.0, total)
+	for rarity: Card.Rarity in weights:
+		if rarity < min_rarity:
+			continue
+		roll -= weights[rarity]
+		if roll <= 0.0:
+			return rarity
+	return min_rarity
+
+
+# --- Boutique -------------------------------------------------------------------
+
+func get_price_multiplier() -> float:
+	return 1.0 + PRICE_GROWTH * ((progress.level if progress else 1) - 1)
+
+
+func get_gold() -> int:
+	return run_stats.gold if run_stats else 0
+
+
+func _spend_gold(amount: int) -> bool:
+	if not run_stats or run_stats.gold < amount:
+		return false
+	run_stats.gold -= amount
+	return true
+
+
+func get_card_price(card: Card) -> int:
+	return int(round(CARD_PRICE[card.rarity] * get_price_multiplier()))
+
+
+func get_reroll_price() -> int:
+	return int(round(REROLL_COST * get_price_multiplier()))
+
+
+func get_booster_price(booster_id: String) -> int:
+	return int(round(BOOSTERS[booster_id].price * get_price_multiplier()))
+
+
+func get_consumable_price(consumable_id: String) -> int:
+	return int(round(CONSUMABLES[consumable_id].price * get_price_multiplier()))
+
+
+func get_essence_pack_price() -> int:
+	return int(round(ESSENCE_PACK_PRICE * get_price_multiplier()))
+
+
+func find_card_template(card_id: String) -> Card:
+	for card in get_codex():
+		if card.id == card_id:
+			return card
+	return null
+
+
+## Cartes en vente : [{index, card, price, sold}]. Le premier appel remplit l'étal.
+func get_shop_stock() -> Array[Dictionary]:
+	var stock: Array[Dictionary] = []
+	if not progress:
+		return stock
+	if progress.shop_stock.is_empty():
+		restock_shop()
+	for i in progress.shop_stock.size():
+		var entry: Dictionary = progress.shop_stock[i]
+		var card := find_card_template(entry.get("id", ""))
+		if card:
+			stock.append({"index": i, "card": card, "price": get_card_price(card), "sold": bool(entry.get("sold", false))})
+	return stock
+
+
+## Nouvel arrivage : SHOP_SLOTS cartes différentes, la dernière au moins peu commune
+func restock_shop() -> void:
+	if not progress:
+		return
+	var pool := get_codex()
+	progress.shop_stock.clear()
+	progress.battles_since_restock = 0
+	for i in SHOP_SLOTS:
+		if pool.is_empty():
+			break
+		var min_rarity := Card.Rarity.UNCOMMON if i == SHOP_SLOTS - 1 else Card.Rarity.COMMON
+		var card := pick_card_of_rarity(pool, roll_rarity(min_rarity))
+		pool.erase(card)
+		progress.shop_stock.append({"id": card.id, "sold": false})
+	Events.shop_changed.emit()
+
+
+func reroll_shop() -> bool:
+	if not _spend_gold(get_reroll_price()):
+		return false
+	restock_shop()
+	return true
+
+
+func battles_until_restock() -> int:
+	return maxi(RESTOCK_BATTLES - (progress.battles_since_restock if progress else 0), 0)
+
+
+func buy_shop_card(index: int) -> Card:
+	var stock := get_shop_stock()
+	if index < 0 or index >= stock.size() or stock[index].sold:
+		return null
+	if not _spend_gold(stock[index].price):
+		return null
+	var card := (stock[index].card as Card).duplicate() as Card
+	card.level = 1
+	progress.shop_stock[index].sold = true
+	add_card_to_collection(card)
+	Events.shop_changed.emit()
+	return card
+
+
+func get_booster_block_reason(booster_id: String) -> String:
+	var booster: Dictionary = BOOSTERS[booster_id]
+	if progress.level < int(booster.level):
+		return "Disponible au niveau %d" % booster.level
+	if get_gold() < get_booster_price(booster_id):
+		return "Pas assez d'or"
+	return ""
+
+
+## Ouvre un booster : les cartes (doublons possibles, utiles pour la fusion) rejoignent la collection
+func buy_booster(booster_id: String) -> Array[Card]:
+	var cards: Array[Card] = []
+	if get_booster_block_reason(booster_id) != "" or not _spend_gold(get_booster_price(booster_id)):
+		return cards
+	var booster: Dictionary = BOOSTERS[booster_id]
+	var pool := get_codex()
+	for i in int(booster.cards):
+		var min_rarity: Card.Rarity = booster.best_min_rarity if i == int(booster.cards) - 1 else booster.min_rarity
+		var template := pick_card_of_rarity(pool, roll_rarity(min_rarity))
+		if not template:
+			continue
+		var card := template.duplicate() as Card
+		card.level = 1
+		cards.append(card)
+		add_card_to_collection(card)
+	Events.shop_changed.emit()
+	return cards
+
+
+func get_consumable_count(consumable_id: String) -> int:
+	return int(progress.consumables.get(consumable_id, 0)) if progress else 0
+
+
+func get_consumable_description(consumable_id: String) -> String:
+	var item: Dictionary = CONSUMABLES[consumable_id]
+	return item.desc % item.amount
+
+
+func get_consumable_block_reason(consumable_id: String) -> String:
+	if get_consumable_count(consumable_id) >= MAX_CONSUMABLE:
+		return "Maximum %d" % MAX_CONSUMABLE
+	if get_gold() < get_consumable_price(consumable_id):
+		return "Pas assez d'or"
+	return ""
+
+
+func buy_consumable(consumable_id: String) -> bool:
+	if get_consumable_block_reason(consumable_id) != "" or not _spend_gold(get_consumable_price(consumable_id)):
+		return false
+	progress.consumables[consumable_id] = get_consumable_count(consumable_id) + 1
+	Events.consumables_changed.emit()
+	Events.shop_changed.emit()
+	return true
+
+
+## Retire un consommable de l'inventaire ; l'effet est appliqué par l'interface de combat
+func consume(consumable_id: String) -> bool:
+	if get_consumable_count(consumable_id) <= 0:
+		return false
+	progress.consumables[consumable_id] = get_consumable_count(consumable_id) - 1
+	Events.consumables_changed.emit()
+	return true
+
+
+func buy_essence_pack() -> bool:
+	if not _spend_gold(get_essence_pack_price()):
+		return false
+	add_essence(ESSENCE_PACK_AMOUNT)
+	Events.shop_changed.emit()
+	return true
+
+
+func get_sell_value(card: Card) -> int:
+	return int(CARD_PRICE[card.rarity] * SELL_RATIO * pow(Card.FUSION_COPIES, card.level - 1))
+
+
+## Vend un exemplaire hors du deck (mêmes règles que le recyclage)
+func sell(key: String) -> int:
+	var stack := get_card_stack(key)
+	if not can_recycle(stack):
+		return 0
+	var card: Card = _pick_for_consumption(stack.cards, 1)[0]
+	var value := get_sell_value(card)
+	character.all_cards.cards.erase(card)
+	if run_stats:
+		run_stats.gold += value
+	Events.collection_changed.emit()
+	Events.shop_changed.emit()
+	return value
+
+
+## À appeler après chaque victoire : fait avancer l'arrivage du marchand
+func on_battle_won() -> void:
+	if not progress:
+		return
+	progress.battles_since_restock += 1
+	if progress.battles_since_restock >= RESTOCK_BATTLES:
+		restock_shop()

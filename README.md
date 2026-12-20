@@ -48,7 +48,12 @@ La partie est continue : tout est sauvegardé automatiquement après chaque comb
   - Fusion : 3 exemplaires identiques (même carte, même niveau) donnent 1 exemplaire de niveau +1, jusqu'au niveau 5. Chaque niveau donne +20 % d'effets.
   - Recyclage : une carte hors du deck rapporte de l'essence.
   - Fabrication : l'essence sert à fabriquer une carte déjà découverte. Le codex montre en silhouette les cartes pas encore obtenues.
-- Les réglages sont dans `global/progression.gd` (talents, coûts, valeurs d'essence) et `custom_resources/player_progress.gd` (courbe d'XP, bonus de niveau).
+- **Boutique** (parler au marchand, puis « Voir la boutique »). Les prix montent de 8 % par niveau du joueur.
+  - Cartes : 5 cartes à l'unité. Nouvel arrivage tous les 3 combats gagnés, ou tout de suite contre de l'or.
+  - Boosters : 5 cartes avec animation d'ouverture. Le standard contient au moins une peu commune. Le premium, à partir du niveau 5, contient au moins une rare.
+  - Consommables, à utiliser pendant son tour de combat avec les boutons à gauche : potion de soin, parchemin d'énergie (+2 PA), élixir de garde (+10 bloc). 5 maximum de chaque.
+  - Fiole d'essence, et vente des cartes hors du deck.
+- Les réglages sont dans `global/progression.gd` (talents, coûts, valeurs d'essence, prix de la boutique) et `custom_resources/player_progress.gd` (courbe d'XP, bonus de niveau).
 
 ## Structure
 

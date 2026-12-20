@@ -58,7 +58,7 @@ func _show_card_rewards() -> void:
 		if i == 0 and rare_guaranteed:
 			rarity = maxi(rarity, Card.Rarity.RARE) as Card.Rarity
 		_modify_weights(rarity)
-		var picked_card := _get_random_available_card(available_cards, rarity)
+		var picked_card := Progression.pick_card_of_rarity(available_cards, rarity)
 		if picked_card:
 			card_reward_array.append(picked_card)
 			available_cards.erase(picked_card)
@@ -87,27 +87,6 @@ func _modify_weights(rarity_rolled: Card.Rarity) -> void:
 		run_stats.rare_weight = RunStats.BASE_RARE_WEIGHT
 	else:
 		run_stats.rare_weight = clampf(run_stats.rare_weight + 0.3, run_stats.BASE_RARE_WEIGHT, 5.0)
-
-
-func _get_random_available_card(available_cards: Array[Card], with_rarity: Card.Rarity) -> Card:
-	var all_possible_cards := available_cards.filter(
-		func(card: Card):
-			return card.rarity == with_rarity
-	)
-	# Pas de carte de cette rareté : on prend la meilleure rareté inférieure disponible
-	var fallback_rarity := with_rarity as int
-	while all_possible_cards.is_empty() and fallback_rarity > Card.Rarity.COMMON:
-		fallback_rarity -= 1
-		all_possible_cards = available_cards.filter(func(card: Card): return card.rarity == fallback_rarity)
-	# Pour une rare garantie, on préfère une rareté supérieure à une inférieure
-	if with_rarity >= Card.Rarity.RARE and fallback_rarity < Card.Rarity.RARE:
-		var better := available_cards.filter(func(card: Card): return card.rarity >= Card.Rarity.RARE)
-		if not better.is_empty():
-			all_possible_cards = better
-	# Aucune carte de cette rareté : on se rabat sur n'importe quelle carte restante
-	if all_possible_cards.is_empty():
-		all_possible_cards = available_cards
-	return all_possible_cards.pick_random() if not all_possible_cards.is_empty() else null
 
 
 func _on_card_reward_taken(card: Card) -> void:

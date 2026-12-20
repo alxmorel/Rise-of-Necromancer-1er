@@ -56,6 +56,7 @@ func _on_body_exited(body: Node2D) -> void:
 		if interaction_icon:
 			interaction_icon.hide()
 		dialogue_state_changed.emit(false)
+		dialogue_finished.emit()
 		interaction_unavailable.emit(self)
 		if dialogue_box:
 			dialogue_box.hide_dialogue()
@@ -64,11 +65,8 @@ func interact() -> void:
 	if not dialogue_data:
 		return
 	start_dialogue()
-	
-	# Logique spécifique au type de NPC
-	if dialogue_data.is_shop_keeper:
-		_handle_shop_interaction()
-	elif dialogue_data.is_quest_giver:
+	# La boutique s'ouvre via l'option « Voir la boutique » de la dernière réplique
+	if dialogue_data.is_quest_giver:
 		_handle_quest_interaction()
 
 func start_dialogue() -> void:
@@ -81,6 +79,10 @@ func start_dialogue() -> void:
 			dialogue_box.hide_dialogue()
 		return
 		
+	# Dernière réplique déjà affichée : on attend le choix d'une option
+	if current_line >= dialogue_data.dialogue_lines.size():
+		return
+
 	if not is_in_dialogue:
 		is_in_dialogue = true
 		dialogue_state_changed.emit(true)

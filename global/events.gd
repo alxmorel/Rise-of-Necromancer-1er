@@ -50,6 +50,9 @@ signal card_discovered(card: Card)
 # School interactions
 signal talents_view_requested
 signal atelier_requested
+signal shop_requested
+signal shop_changed
+signal consumables_changed
 
 # Portal related events
 signal room_transition_requested(target_scene: String, direction: Vector2, spawn_point: String)

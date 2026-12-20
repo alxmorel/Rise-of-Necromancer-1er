@@ -2,13 +2,7 @@ extends ModalView
 ## Atelier de fusion (salle d'alchimie) : fusionner des doublons, recycler en essence,
 ## fabriquer des cartes découvertes (codex).
 
-const CARD_MENU_UI_SCENE := preload("res://scenes/ui/card_menu_ui.tscn")
-const ENTRY_WIDTH := 150
-const MENU_CARD_SIZE := Vector2(130, 190)
 const GRID_COLUMNS := 5
-const OK_COLOR := Color(0.55, 1.0, 0.6)
-const INFO_COLOR := Color(0.8, 0.75, 0.9)
-const BLOCKED_COLOR := Color(1.0, 0.55, 0.5)
 
 var _resources_label: Label
 var _message_label: Label
@@ -46,22 +40,7 @@ func _ready() -> void:
 
 
 func _add_tab(tab_title: String) -> GridContainer:
-	var scroll := ScrollContainer.new()
-	scroll.name = tab_title
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_tabs.add_child(scroll)
-	var margin := MarginContainer.new()
-	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	margin.add_theme_constant_override("margin_left", 8)
-	margin.add_theme_constant_override("margin_top", 14)
-	margin.add_theme_constant_override("margin_right", 16)
-	scroll.add_child(margin)
-	var grid := GridContainer.new()
-	grid.columns = GRID_COLUMNS
-	grid.add_theme_constant_override("h_separation", 22)
-	grid.add_theme_constant_override("v_separation", 22)
-	margin.add_child(grid)
-	return grid
+	return make_scroll_grid(_tabs, tab_title, GRID_COLUMNS)
 
 
 func _open_view() -> void:
@@ -83,9 +62,7 @@ func _refresh() -> void:
 
 
 func _clear(grid: GridContainer) -> void:
-	for child in grid.get_children():
-		grid.remove_child(child)
-		child.queue_free()
+	clear_children(grid)
 
 
 func _fill_fusion() -> void:
@@ -135,31 +112,8 @@ func _fill_craft() -> void:
 
 
 func _add_entry(grid: GridContainer, card: Card, info: String, enabled: bool, button_text: String, action: Callable) -> VBoxContainer:
-	var entry := VBoxContainer.new()
-	entry.custom_minimum_size = Vector2(ENTRY_WIDTH, 0)
-	entry.add_theme_constant_override("separation", 6)
+	var entry := make_card_entry(card, info, enabled, button_text, action)
 	grid.add_child(entry)
-
-	var menu_card := CARD_MENU_UI_SCENE.instantiate() as CardMenuUI
-	menu_card.custom_minimum_size = MENU_CARD_SIZE
-	entry.add_child(menu_card)
-	menu_card.card = card
-	menu_card.show_add_button(false)
-	menu_card.show_remove_button(false)
-
-	var label := make_label(info, 11, INFO_COLOR if enabled else BLOCKED_COLOR)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.custom_minimum_size = Vector2(ENTRY_WIDTH, 0)
-	entry.add_child(label)
-
-	var button := Button.new()
-	button.text = button_text
-	button.disabled = not enabled
-	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_font_size_override("font_size", 12)
-	button.pressed.connect(action)
-	entry.add_child(button)
 	return entry
 
 

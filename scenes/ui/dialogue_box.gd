@@ -33,12 +33,19 @@ func hide_dialogue() -> void:
 func _on_option_selected(option_type: String) -> void:
 	match option_type:
 		"shop":
-			if current_npc and current_npc.has_method("_handle_shop_interaction"):
-				current_npc._handle_shop_interaction()
+			var npc := current_npc
+			_end_dialogue()
+			if npc:
+				npc._handle_shop_interaction()
 		"close":
-			if current_npc:
-				current_npc.can_interact = true
-				current_npc.current_line = 0 
-				current_npc.dialogue_state_changed.emit(false)
-				current_npc.dialogue_finished.emit()
-			hide_dialogue()
+			_end_dialogue()
+
+
+## Termine le dialogue et rend le PNJ de nouveau disponible
+func _end_dialogue() -> void:
+	if current_npc:
+		current_npc.can_interact = true
+		current_npc.current_line = 0
+		current_npc.dialogue_state_changed.emit(false)
+		current_npc.dialogue_finished.emit()
+	hide_dialogue()

@@ -20,6 +20,12 @@ const HEALTH_PER_LEVEL := 3
 @export var battles_since_rare := 0
 ## Identifiants des cartes déjà obtenues au moins une fois (codex)
 @export var discovered: Array[String] = []
+## Consommables possédés : identifiant -> quantité (voir Progression.CONSUMABLES)
+@export var consumables := {}
+## Cartes en vente chez le marchand : [{id, sold}]
+@export var shop_stock: Array[Dictionary] = []
+## Combats gagnés depuis le dernier arrivage du marchand
+@export var battles_since_restock := 0
 
 
 func xp_to_next_level() -> int:

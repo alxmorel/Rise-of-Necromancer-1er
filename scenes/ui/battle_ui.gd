@@ -11,8 +11,11 @@ extends CanvasLayer
 @onready var draw_pile_view = %DrawPileView
 @onready var discard_pile_view = %DiscardPileView
 
+var consumable_bar := ConsumableBar.new()
+
 
 func _ready()-> void:
+	add_child(consumable_bar)
 	Events.player_hand_drawn.connect(_on_player_hand_drawn)
 	end_turn_button.pressed.connect(_on_end_turn_button_pressed)
 	draw_pile_button.pressed.connect(draw_pile_view.show_current_view.bind("Cartes restant à piocher", true, false, false))
@@ -33,6 +36,7 @@ func initializ_card_pile_ui() -> void:
 func _set_char_stats(value: CharacterStats) -> void:
 	char_stats = value
 	mana_ui.char_stats = char_stats
+	consumable_bar.char_stats = char_stats
 	hand.char_stats = char_stats
 
 func _on_player_hand_drawn() -> void:

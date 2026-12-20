@@ -13,12 +13,10 @@ func initialize_room_type() -> void:
 	room_type = Room.Type.SHOP
 
 func _on_shop_opened() -> void:
-	# Ouvrir l'interface de la boutique
-	print("Boutique ouverte")
+	Events.shop_requested.emit()
 
 func _on_shop_closed() -> void:
-	# Fermer l'interface de la boutique
-	print("Boutique fermée")
+	pass
 	
 func _on_dialogue_started(text: String, npc: NPCBase) -> void:
 	dialog_box.show_dialogue(text, npc)
