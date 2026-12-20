@@ -6,9 +6,9 @@ enum Type {GOLD, NEW_CARD, RELIC}
 const CARD_REWARDS = preload("res://scenes/ui/card_rewards.tscn")
 const REWARD_BUTTON = preload("res://scenes/ui/reward_button.tscn")
 const GOLD_ICON := preload("res://art/gold.png")
-const GOLD_TEXT := "%s gold"
+const GOLD_TEXT := "%s pièces d'or"
 const CARD_ICON := preload("res://art/card_box.png")
-const CARD_TEXT := "Add a new card"
+const CARD_TEXT := "Ajouter une carte"
 
 @export var run_stats: RunStats
 @export var character_stats: CharacterStats

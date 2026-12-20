@@ -1,6 +1,18 @@
-[gd_scene load_steps=2 format=3 uid="uid://c12m0sewc5lwf"]
+[gd_scene load_steps=3 format=3 uid="uid://c12m0sewc5lwf"]
 
 [ext_resource type="Script" path="res://scenes/ui/warning_popup.gd" id="1_k4qyt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_warning"]
+bg_color = Color(0.08, 0.06, 0.1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92, 0.25, 0.35, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="WarningPopup" type="PopupPanel"]
 auto_translate_mode = 1
@@ -8,6 +20,7 @@ transparent_bg = true
 size = Vector2i(439, 100)
 visible = true
 transparent = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_warning")
 script = ExtResource("1_k4qyt")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
@@ -29,6 +42,8 @@ theme_override_constants/margin_bottom = 16
 unique_name_in_owner = true
 layout_mode = 2
 text = "Impossible d'ajouter plus de 10 cartes à un deck"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 3.0

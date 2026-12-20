@@ -7,3 +7,6 @@ func enter() -> void:
 func on_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		transition_requested.emit(self, CardState.State.DRAGGING)
+	elif event.is_action_released("left_mouse"):
+		# Simple clic sans mouvement : la carte revient en main au lieu de rester bloquée
+		transition_requested.emit(self, CardState.State.BASE)

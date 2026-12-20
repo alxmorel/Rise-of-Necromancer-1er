@@ -65,7 +65,7 @@ theme_override_constants/separation = 12
 [node name="Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Rewards"
+text = "Récompenses"
 label_settings = SubResource("LabelSettings_ckeyn")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -95,13 +95,13 @@ reward_text = "999"
 [node name="CardReward" parent="VBoxContainer/RewardContainer/MarginContainer/Rewards" instance=ExtResource("3_vpd3l")]
 layout_mode = 2
 reward_icon = ExtResource("4_x4rrg")
-reward_text = "Add new card"
+reward_text = "Ajouter une carte"
 
 [node name="BackButton" type="Button" parent="VBoxContainer"]
 custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
-text = "Continue"
+text = "Continuer"
 
 [connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

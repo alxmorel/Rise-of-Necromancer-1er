@@ -53,6 +53,7 @@ shape = SubResource("RectangleShape2D_kog8u")
 debug_color = Color(0, 0.6, 0.701961, 0.12549)
 
 [node name="EnemyHandler" type="Node2D" parent="."]
+position = Vector2(0, -30)
 script = ExtResource("4_k5fao")
 
 [node name="GobelinEnemy" parent="EnemyHandler" instance=ExtResource("2_w07qw")]
@@ -71,7 +72,7 @@ scale = Vector2(1.57077, 1.57077)
 stats = ExtResource("6_a1kib")
 
 [node name="Player" parent="." instance=ExtResource("8_lwh8j")]
-position = Vector2(266, 339)
+position = Vector2(266, 309)
 scale = Vector2(1.54288, 1.54288)
 
 [node name="CardTargetSelector" parent="." instance=ExtResource("3_q4r7m")]
@@ -129,7 +130,7 @@ offset_bottom = -19.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("13_mo8af")
-text = "End Turn"
+text = "Fin du tour"
 
 [node name="DrawPileButton" parent="BattleUI" node_paths=PackedStringArray("counter") instance=ExtResource("17_3xiiv")]
 unique_name_in_owner = true

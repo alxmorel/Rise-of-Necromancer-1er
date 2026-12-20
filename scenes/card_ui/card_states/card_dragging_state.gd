@@ -30,7 +30,8 @@ func on_input(event: InputEvent) -> void:
 	if mouse_motion:
 		card_ui.global_position = card_ui.get_global_mouse_position() - card_ui.pivot_offset
 		
-	if cancel:
+	if cancel or (event.is_action_released("left_mouse") and not minimum_drag_time_elapsed):
+		# Relâché trop tôt (clic rapide) : retour en main plutôt que carte collée au curseur
 		transition_requested.emit(self, CardState.State.BASE)
 	elif minimum_drag_time_elapsed and confirm:
 		get_viewport().set_input_as_handled()

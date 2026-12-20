@@ -4,31 +4,37 @@ signal transition_finished
 
 
 @export var walk_speed = 300.0
-const TILE_SIZE = 16
 
 @onready var animated_sprite = $LightOccluder2D/AnimatedSprite2D
 @onready var camera = $Camera2D
 
-var initial_position = Vector2(0,0)
 var input_direction = Vector2(0,0)
-var is_moving: bool = false
-var percent_move_to_next_tile: float = 0.0
 var last_direction = Vector2.DOWN
-
-enum PlayerState { IDLE, TURNING, WALKING}
-enum FaceDirection {LEFT, RIGHT, UP, DOWN}
-
-var player_state = PlayerState.IDLE
-var facing_direction = FaceDirection.DOWN
 
 var controls_enabled: bool = true
 var is_transitioning: bool = false
 var can_move: bool = true
 
 func _ready():
-	animated_sprite.animation_finished.connect(_on_animation_finished)
 	# Chercher tous les NPCs dans la scène et connecter leurs signaux
 	get_tree().call_group("npcs", "connect", "dialogue_state_changed", _on_dialogue_state_changed)
+	_fit_camera_to_room()
+
+
+## Empêche la caméra de montrer du vide hors de la carte de la salle
+## (uniquement sur les axes où la carte est plus grande que l'écran)
+func _fit_camera_to_room() -> void:
+	var map := get_parent().get_node_or_null("NecroGenMap") as Sprite2D
+	if not map or not map.texture:
+		return
+	var rect: Rect2 = map.get_global_transform() * map.get_rect()
+	var view_size: Vector2 = get_viewport_rect().size / camera.zoom
+	if rect.size.x >= view_size.x:
+		camera.limit_left = int(ceil(rect.position.x))
+		camera.limit_right = int(floor(rect.end.x))
+	if rect.size.y >= view_size.y:
+		camera.limit_top = int(ceil(rect.position.y))
+		camera.limit_bottom = int(floor(rect.end.y))
 
 func _on_dialogue_state_changed(is_in_dialogue: bool) -> void:
 	can_move = !is_in_dialogue
@@ -36,11 +42,10 @@ func _on_dialogue_state_changed(is_in_dialogue: bool) -> void:
 		# Arrêter tout mouvement en cours
 		input_direction = Vector2.ZERO
 		velocity = Vector2.ZERO
-		is_moving = false
 		# Forcer l'animation idle dans la dernière direction
 		play_idle_animation(last_direction)
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if not can_move or is_transitioning:
 		return
 		
@@ -93,45 +98,18 @@ func initialize_in_new_scene(spawn_point_name: String, direction: Vector2):
 		transition_finished.emit()
 
 func process_player_input():
-	var new_input_direction = Vector2.ZERO
-	var just_pressed_direction = Vector2.ZERO
-	
-	# Vérifier les appuis uniques (just_pressed)
-	if input_direction.y == 0:
-		just_pressed_direction.x = int(Input.is_action_just_pressed("move_right")) - int(Input.is_action_just_pressed("move_left"))
-	if input_direction.x == 0:
-		just_pressed_direction.y = int(Input.is_action_just_pressed("move_down")) - int(Input.is_action_just_pressed("move_up"))
-	
-	# Vérifier les touches maintenues
-	if input_direction.y == 0:
-		new_input_direction.x = int(Input.is_action_pressed("move_right")) - int(Input.is_action_pressed("move_left"))
-	if input_direction.x == 0:
-		new_input_direction.y = int(Input.is_action_pressed("move_down")) - int(Input.is_action_pressed("move_up"))
-
-	if new_input_direction != Vector2.ZERO:
-		if just_pressed_direction != Vector2.ZERO and just_pressed_direction != last_direction:
-			play_turn_animation(new_input_direction)
-		else:
-			input_direction = new_input_direction
-			last_direction = new_input_direction
-			play_walk_animation(input_direction)
+	# get_vector combine les axes : Z+D, S+Q... donnent un déplacement en diagonale
+	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if direction != Vector2.ZERO:
+		input_direction = direction
+		last_direction = direction
+		play_walk_animation(direction)
 	else:
 		input_direction = Vector2.ZERO
 		play_idle_animation(last_direction)
 
-	# Mettre à jour la vitesse en fonction de la direction d'entrée
 	velocity = input_direction * walk_speed
-	
-	
-func move(delta):
-	percent_move_to_next_tile += walk_speed * delta
-	if percent_move_to_next_tile >= 1.0:
-		position = initial_position + (TILE_SIZE * input_direction)
-		percent_move_to_next_tile = 0.0
-		is_moving = false
-	else:
-		position = initial_position + (TILE_SIZE * input_direction * percent_move_to_next_tile)
-	move_and_slide()
+
 
 func play_walk_animation(direction):
 	if direction.x > 0:
@@ -154,27 +132,6 @@ func play_idle_animation(direction):
 		animated_sprite.play("IdleDown")
 		
 
-func play_turn_animation(new_direction: Vector2):
-	player_state = PlayerState.TURNING
-	if new_direction.x > 0:
-		animated_sprite.play("TurnRight")
-	elif new_direction.x < 0:
-		animated_sprite.play("TurnLeft")
-	elif new_direction.y < 0:
-		animated_sprite.play("TurnUp")
-	elif new_direction.y > 0:
-		animated_sprite.play("TurnDown")
-
-
-func _on_animation_finished():
-	if player_state == PlayerState.TURNING:
-		player_state = PlayerState.IDLE
-		last_direction = input_direction
-		is_moving = true
-		initial_position = position
-		play_walk_animation(last_direction)
-		
-		
 # activer/désactiver les contrôles
 func disable_controls():
 	controls_enabled = false
@@ -194,9 +151,6 @@ func restore_state(state: Dictionary) -> void:
 
 	input_direction = state.direction
 	velocity = Vector2.ZERO
-	is_moving = false
-	percent_move_to_next_tile = 0.0
-	player_state = PlayerState.IDLE
 	
 	play_idle_animation(last_direction)
 

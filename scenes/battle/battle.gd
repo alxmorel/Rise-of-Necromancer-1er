@@ -7,6 +7,8 @@ extends Node2D
 	preload("res://art/sfx/Goblins at Dawn.mp3"),
 ]
 
+const VICTORY_DELAY := 1.2
+
 @onready var battle_ui : BattleUI = $BattleUI
 @onready var player_handler : PlayerHandler = $PlayerHandler
 @onready var enemy_handler : EnemyHandler = $EnemyHandler
@@ -68,11 +70,10 @@ func _on_enemies_child_order_changed() -> void:
 		if not is_instance_valid(self) or not is_inside_tree():
 			return
 			
-		var tree = get_tree()
-		if tree:
-			await tree.create_timer(2.0).timeout
-			if is_instance_valid(self):
-				Events.battle_over_screen_requested.emit("Victorieux !", BattleOverPanel.Type.WIN)
+		# Victoire : on laisse finir les animations puis on passe directement aux récompenses
+		await get_tree().create_timer(VICTORY_DELAY).timeout
+		if is_instance_valid(self) and is_inside_tree():
+			Events.battle_won.emit()
 
 func _on_enemy_turn_ended() -> void:
 	player_handler.start_turn()
