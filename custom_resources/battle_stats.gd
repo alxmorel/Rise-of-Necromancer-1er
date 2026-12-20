@@ -9,6 +9,6 @@ extends Resource
 
 var accumulated_weight: float = 0.0
 
-func rool_gold_reward() -> int:
+func roll_gold_reward() -> int:
 	return randi_range(gold_reward_min, gold_reward_max)
 	

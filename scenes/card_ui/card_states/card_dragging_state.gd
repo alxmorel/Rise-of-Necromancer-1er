@@ -37,4 +37,4 @@ func on_input(event: InputEvent) -> void:
 		transition_requested.emit(self, CardState.State.RELEASED)
 
 func exit() -> void:
-	Events.card_drag_started.emit(card_ui)
+	Events.card_drag_ended.emit(card_ui)

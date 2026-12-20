@@ -11,11 +11,9 @@ func _ready() -> void:
 	close_button.pressed.connect(_on_close_button_pressed)
 
 func show_options() -> void:
-	print("show options")
 	show()
 
 func hide_options() -> void:
-	print("hide options")
 	hide()
 
 func _on_shop_button_pressed() -> void:

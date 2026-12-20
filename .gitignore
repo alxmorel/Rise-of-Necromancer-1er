@@ -1,3 +1,10 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Sauvegardes temporaires de l'éditeur
+*.tmp
+
+# Exports
+/build/
+/export/

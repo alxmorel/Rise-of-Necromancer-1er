@@ -22,7 +22,6 @@ func set_current_character(new_character: CharacterStats) -> void:
 	character_portrait.texture = current_character.portrait
 
 func _on_start_button_pressed():
-	print("Should start a new run")
 	run_startup.type = RunStartup.Type.NEW_RUN
 	run_startup.picked_character = current_character
 	get_tree().change_scene_to_packed(RUN_SCENE)

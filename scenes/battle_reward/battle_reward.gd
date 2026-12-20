@@ -53,8 +53,9 @@ func _show_card_rewards() -> void:
 			if card_rarity_weights[rarity] > roll:
 				_modify_weights(rarity)
 				var picked_card := _get_random_available_card(available_cards, rarity)
-				card_reward_array.append(picked_card)
-				available_cards.erase(picked_card)
+				if picked_card:
+					card_reward_array.append(picked_card)
+					available_cards.erase(picked_card)
 				break
 	
 	card_rewards.rewards = card_reward_array
@@ -80,7 +81,10 @@ func _get_random_available_card(available_cards: Array[Card], with_rarity: Card.
 		func(card: Card):
 			return card.rarity == with_rarity
 	)
-	return all_possible_cards.pick_random()
+	# Aucune carte de cette rareté : on se rabat sur n'importe quelle carte restante
+	if all_possible_cards.is_empty():
+		all_possible_cards = available_cards
+	return all_possible_cards.pick_random() if not all_possible_cards.is_empty() else null
 
 
 func _on_card_reward_taken(card: Card) -> void:

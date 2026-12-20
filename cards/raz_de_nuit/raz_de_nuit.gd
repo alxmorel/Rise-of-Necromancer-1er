@@ -18,7 +18,7 @@ func _init():
 
 func apply_effects(_targets: Array[Node], _mates: Array[Node]) -> void:
 	if _mates.size() > 0 and _mates[0].animated_sprite_2d:
-		_mates[0].animated_sprite_2d.play("raz_de_nuit")
+		_mates[0].animated_sprite_2d.play("sort1")
 	
 	# Appliquer les dégâts
 	damage_effect.sound = sound

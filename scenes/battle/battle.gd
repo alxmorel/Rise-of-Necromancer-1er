@@ -13,7 +13,8 @@ extends Node2D
 
 func _ready() -> void:
 	if not char_stats:
-		await tree_entered
+		push_error("Battle lancé sans char_stats")
+		return
 	
 	#Normalement on fait ça dans le "run" level de sorte à garder la vie, l'argent, et le deck entre les parties
 	#var new_stats: CharacterStats = char_stats.create_instance()
@@ -52,22 +53,6 @@ func _ready() -> void:
 	
 	start_battle(new_stats)
 	battle_ui.initializ_card_pile_ui()
-	
-func setup_enemies(battle_stat: BattleStats) -> void:
-	# Supprimer les ennemis existants
-	for child in enemy_handler.get_children():
-		child.queue_free()
-	
-	# Instancier la nouvelle scène d'ennemis
-	var enemies = battle_stat.enemies.instantiate()
-	for child in enemies.get_children():
-		# Retirer l'enfant de la scène temporaire
-		child.get_parent().remove_child(child)
-		# Ajouter l'enfant au gestionnaire d'ennemis
-		enemy_handler.add_child(child)
-	
-	# Nettoyer la scène temporaire
-	enemies.queue_free()
 	
 func start_battle(stats: CharacterStats) -> void:
 	get_tree().paused = false

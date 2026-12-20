@@ -18,7 +18,7 @@ func _init():
 
 func apply_effects(targets: Array[Node], mates: Array[Node]) -> void:
 	if mates.size() > 0 and mates[0].animated_sprite_2d:
-		mates[0].animated_sprite_2d.play("coup_massu")
+		mates[0].animated_sprite_2d.play("sort1")
 	
 	damage_effect.sound = sound
 	damage_effect.scale_with_level(level)

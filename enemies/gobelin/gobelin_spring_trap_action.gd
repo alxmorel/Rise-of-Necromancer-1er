@@ -13,11 +13,10 @@ func _ready() -> void:
 	spring_trap_buff.turns_until_active = 0  # Le buff s'active immédiatement
 	spring_trap_buff.duration = 1  # Dure 1 tour
 	spring_trap_buff.amount = 0  # 0 pour représenter l'immobilisation
-	spring_trap_buff.buff_name = "Immobilisé"
 	
-	# Vous devrez créer ces ressources
-	intent.icon = preload("res://art/gobelin_spring_trap.png")  
-	sound = preload("res://art/sfx/trap_sound.mp3")
+	if intent:
+		intent.icon = preload("res://art/gobelin_spring_trap.png")
+	# TODO: ajouter un son de piège (res://art/sfx/trap_sound.mp3 n'existe pas)
 
 func perform_action():
 	if not enemy or not target:

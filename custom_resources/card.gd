@@ -93,21 +93,22 @@ func play(targets: Array[Node], char_stats: CharacterStats) -> void:
 	if player.has_method("get_double_next_attack"):
 		should_double = player.get_double_next_attack()
 			
-	if is_single_targeted():
-		await apply_effects(targets, mates)
-		if should_double and type == Type.ATTACK:
-			await player.get_tree().create_timer(1).timeout
-			await apply_effects(targets, mates)
-			player.set_double_next_attack(false)
-	else:
-		var all_targets = _get_targets(targets)
-		await apply_effects(all_targets, mates)
-		if should_double and type == Type.ATTACK:
-			await player.get_tree().create_timer(1).timeout
-			await apply_effects(all_targets, mates)
+	var effect_targets: Array[Node] = targets if is_single_targeted() else _get_targets(targets)
+	await apply_effects(effect_targets, mates)
+	if should_double and type == Type.ATTACK:
+		await player.get_tree().create_timer(1).timeout
+		# Les cibles tuées par le premier coup ont été libérées entre-temps
+		var alive_targets := _alive(effect_targets)
+		if not alive_targets.is_empty() and is_instance_valid(player):
+			await apply_effects(alive_targets, _alive(mates))
+		if is_instance_valid(player):
 			player.set_double_next_attack(false)
 
 	add_xp(calculate_xp_gain())
+
+
+func _alive(nodes: Array[Node]) -> Array[Node]:
+	return nodes.filter(func(n): return is_instance_valid(n) and not n.is_queued_for_deletion())
 
 
 func apply_effects(_targets: Array[Node], _mates: Array[Node]) -> void:

@@ -5,8 +5,7 @@ const BATTLE_SCENE := preload("res://scenes/battle/battle.tscn")
 const BATTLE_REWARDS_SCENE := preload("res://scenes/battle_reward/battle_reward.tscn")
 const MAP_SCENE := preload("res://scenes/ui/map/school/school_room_cour_exterieur.tscn")
 const SHOP_SCENE := preload("res://scenes/ui/map/school/shop.tscn")
-
-@export var enemy_scene: PackedScene = preload("res://battles/tier_0_gobelins_2.tscn")
+const FALLBACK_GOLD_REWARD := 77
 
 @export var run_startup: RunStartup
 @onready var gold_ui = %GoldUI
@@ -28,7 +27,7 @@ var stats: RunStats
 var character: CharacterStats
 
 var saved_map_state: Dictionary
-var save_state: GameSaveState
+var current_battle_stats: BattleStats
 
 func _ready():
 	if not run_startup:
@@ -42,14 +41,9 @@ func _ready():
 			_start_run()
 			_change_view(MAP_SCENE)
 		RunStartup.Type.CONTINUED_RUN:
-			var save_state = GameSaveState.load_from_file("auto_save")
+			var save_state := GameSaveState.load_from_file("auto_save")
 			if save_state:
-				character = save_state.character_stats
-				character.all_cards = save_state.all_cards if save_state.all_cards else CardPile.new()
-				character.deck = save_state.deck_cards if save_state.deck_cards else CardPile.new()
-				character.draw_pile = save_state.draw_pile_cards if save_state.draw_pile_cards else CardPile.new()
-				character.discard = save_state.discard_pile_cards if save_state.discard_pile_cards else CardPile.new()
-				stats = save_state.run_stats if save_state.run_stats else RunStats.new()
+				_apply_save_state(save_state)
 				_start_run()
 				
 				if save_state.current_scene_path:
@@ -68,7 +62,6 @@ func _start_run() -> void:
 	_setup_event_connections()
 	setup_transition_layer()
 	_setup_top_bar()
-	print("TODO: Procedurally generer la map")
 
 	
 func _change_view(scene: PackedScene) -> Node:
@@ -113,8 +106,8 @@ func _on_battle_won() -> void:
 	reward_scene.run_stats = stats
 	reward_scene.character_stats = character
 	
-	#Temporary code that will come from battle encounter data as a dependancy
-	reward_scene.add_gold_reward(77)
+	var gold := current_battle_stats.roll_gold_reward() if current_battle_stats else FALLBACK_GOLD_REWARD
+	reward_scene.add_gold_reward(gold)
 	reward_scene.add_card_reward()
 
 
@@ -123,14 +116,10 @@ func _on_map_exited(room: Room, _saved_state: Dictionary = {}) -> void:
 		Room.Type.MONSTER:
 			# Charger l'état sauvegardé
 			saved_map_state = _saved_state
-			var save_state = GameSaveState.load_from_file("auto_save")
+			var save_state := GameSaveState.load_from_file("auto_save")
 			if save_state:
-				character = save_state.character_stats
-				character.all_cards = save_state.all_cards if save_state.all_cards else CardPile.new()
-				character.deck = save_state.deck_cards if save_state.deck_cards else CardPile.new()
-				character.draw_pile = save_state.draw_pile_cards if save_state.draw_pile_cards else CardPile.new()
-				character.discard = save_state.discard_pile_cards if save_state.discard_pile_cards else CardPile.new()
-				stats = save_state.run_stats if save_state.run_stats else RunStats.new()
+				_apply_save_state(save_state)
+			current_battle_stats = room.battle_stats
 			
 			# Instancier la scène de bataille
 			var battle_instance := BATTLE_SCENE.instantiate() as Battle
@@ -162,15 +151,21 @@ func _on_room_transition_requested(target_scene: String, direction: Vector2, spa
 	await tween.finished
 	
 	var scene = load(target_scene) as PackedScene
+	var player: Node = null
 	if scene:
 		var new_room = _change_view(scene)
 		if new_room.has_node("Player"):
-			var player = new_room.get_node("Player")
+			player = new_room.get_node("Player")
 			player.initialize_in_new_scene(spawn_point, direction)
-			tween = create_tween()
-			tween.tween_property(transition_rect, "modulate:a", 0.0, 0.2)
-			is_transitioning = false
-			await player.transition_finished
+	else:
+		push_error("Scène de destination introuvable : %s" % target_scene)
+
+	# Toujours rendre la main, même si la scène ou le joueur est introuvable
+	tween = create_tween()
+	tween.tween_property(transition_rect, "modulate:a", 0.0, 0.2)
+	is_transitioning = false
+	if player:
+		await player.transition_finished
 
 
 func setup_transition_layer():
@@ -215,14 +210,8 @@ func load_game(save_name: String = "save_1") -> void:
 	if not save_state:
 		return
 	
-	# Charger les stats du personnage
 	if save_state.character_stats:
-		character = save_state.character_stats
-		
-		character.all_cards = save_state.all_cards if save_state.all_cards else CardPile.new()
-		character.deck = save_state.deck_cards if save_state.deck_cards else CardPile.new()
-		character.draw_pile = save_state.draw_pile_cards if save_state.draw_pile_cards else CardPile.new()
-		character.discard = save_state.discard_pile_cards if save_state.discard_pile_cards else CardPile.new()
+		_apply_save_state(save_state)
 	# Charger la scène et la position du joueur
 	if save_state.current_scene_path:
 		var scene = load(save_state.current_scene_path) as PackedScene
@@ -234,3 +223,13 @@ func load_game(save_name: String = "save_1") -> void:
 				"direction": save_state.player_direction
 			}
 			player.restore_state(saved_state)
+
+
+func _apply_save_state(save_state: GameSaveState) -> void:
+	character = save_state.character_stats
+	character.all_cards = save_state.all_cards if save_state.all_cards else CardPile.new()
+	character.deck = save_state.deck_cards if save_state.deck_cards else CardPile.new()
+	character.draw_pile = save_state.draw_pile_cards if save_state.draw_pile_cards else CardPile.new()
+	character.discard = save_state.discard_pile_cards if save_state.discard_pile_cards else CardPile.new()
+	stats = save_state.run_stats if save_state.run_stats else RunStats.new()
+	gold_ui.run_stats = stats

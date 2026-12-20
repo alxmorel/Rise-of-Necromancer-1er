@@ -1,7 +1,5 @@
 extends CardState
 
-const MOUSE_Y_SNAPBACK_THRESHOLD := 1000
-
 func enter() -> void:
 	card_ui.targets.clear()
 	var offset := Vector2(card_ui.parent.size.x / 2, -card_ui.size.y / 2)
@@ -15,10 +13,11 @@ func exit() -> void:
 
 func on_input(event: InputEvent) -> void:
 	var mouse_motion := event is InputEventMouseMotion
-	var mouse_at_bottom := card_ui.get_global_mouse_position().y > MOUSE_Y_SNAPBACK_THRESHOLD
-	
+	# Ramener la souris sur la main annule la visée
+	var mouse_at_bottom := card_ui.get_global_mouse_position().y > card_ui.parent.global_position.y
+
 	if (mouse_motion and mouse_at_bottom) or event.is_action_pressed("left_mouse"):
 		transition_requested.emit(self, CardState.State.BASE)
-	elif event.is_action_released("left_mouse") or event.is_action_pressed("left_mouse"):
+	elif event.is_action_released("left_mouse"):
 		get_viewport().set_input_as_handled()
 		transition_requested.emit(self, CardState.State.RELEASED)

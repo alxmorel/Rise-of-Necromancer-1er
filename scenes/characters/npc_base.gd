@@ -61,8 +61,9 @@ func _on_body_exited(body: Node2D) -> void:
 			dialogue_box.hide_dialogue()
 
 func interact() -> void:
-	if dialogue_data:
-		start_dialogue()
+	if not dialogue_data:
+		return
+	start_dialogue()
 	
 	# Logique spécifique au type de NPC
 	if dialogue_data.is_shop_keeper:

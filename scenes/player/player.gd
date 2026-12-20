@@ -28,11 +28,11 @@ func add_buff(buff: Effect) -> void:
 			pending_buffs.append(buff)
 		else:
 			active_buffs.append(buff)
-	elif buff is DebuffEffect:  # Ajout de cette condition
+	elif buff is DebuffEffect:
 		if buff.turns_until_active > 0:
-			pending_buffs.append(buff)
+			pending_debuffs.append(buff)
 		else:
-			active_buffs.append(buff)
+			active_debuffs.append(buff)
 
 
 func update_buffs() -> void:
