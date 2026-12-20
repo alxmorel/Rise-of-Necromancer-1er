@@ -2,16 +2,31 @@ class_name Card
 extends Resource
 
 enum Type {ATTACK, DEFEND, POWER, SKILL}
-enum Rarity {COMMON, UNCOMMON, RARE}
+enum Rarity {COMMON, UNCOMMON, RARE, EPIC, LEGENDARY}
 enum Target {SELF, SINGLE_ENEMY, ALL_ENEMIES, EVERYONE}
 
 const RARITY_COLORS :={
 	Card.Rarity.COMMON: Color.LIGHT_GRAY,
 	Card.Rarity.UNCOMMON: Color.REBECCA_PURPLE,
-	Card.Rarity.RARE: Color.GOLD
+	Card.Rarity.RARE: Color.GOLD,
+	Card.Rarity.EPIC: Color(1.0, 0.35, 0.2),
+	Card.Rarity.LEGENDARY: Color(0.3, 0.95, 1.0),
 }
 
-static var cards_xp: Dictionary = {}
+const RARITY_NAMES := {
+	Card.Rarity.COMMON: "Commune",
+	Card.Rarity.UNCOMMON: "Peu commune",
+	Card.Rarity.RARE: "Rare",
+	Card.Rarity.EPIC: "Épique",
+	Card.Rarity.LEGENDARY: "Légendaire",
+}
+
+## Niveau maximum atteignable par fusion
+const MAX_LEVEL := 5
+## Nombre d'exemplaires identiques (même carte, même niveau) à fusionner
+const FUSION_COPIES := 3
+## Bonus d'effet par niveau au-delà du premier (voir Effect.scale_with_level)
+const LEVEL_BONUS := 0.2
 
 @export_group("Card Attributes")
 @export var id: String
@@ -22,11 +37,8 @@ static var cards_xp: Dictionary = {}
 @export var cost: int
 @export var is_ephemeral: bool = false 
 
-# Système d'XP
-@export var level: int = 1
-@export var current_xp: int = 0
-@export var xp_to_next_level: int = 100
-@export var times_played: int = 0
+## Niveau de l'exemplaire (1 à MAX_LEVEL), augmenté par fusion
+@export_range(1, 5) var level: int = 1
 
 @export_group("Card Visuals")
 @export var icon: Texture
@@ -34,8 +46,26 @@ static var cards_xp: Dictionary = {}
 @export var sound: AudioStream
 
 
-signal card_leveled_up(new_level: int)
-signal xp_updated(current_xp: int, xp_to_next: int, level: int)
+func is_max_level() -> bool:
+	return level >= MAX_LEVEL
+
+
+## Bonus d'effet du niveau actuel, en pourcentage (0 au niveau 1)
+func get_level_bonus_percent() -> int:
+	return roundi(LEVEL_BONUS * (level - 1) * 100)
+
+
+## Clé de regroupement des exemplaires fusionnables
+func get_stack_key() -> String:
+	return "%s@%d" % [id, level]
+
+
+## Nouvel exemplaire indépendant de cette carte (niveau conservé)
+func make_copy() -> Card:
+	var copy := duplicate() as Card
+	copy.level = level
+	return copy
+
 
 func is_single_targeted() -> bool:
 	return target == Target.SINGLE_ENEMY
@@ -57,32 +87,6 @@ func _get_targets(targets: Array[Node]) -> Array[Node]:
 			return []
 			
 			
-func calculate_xp_gain() -> int:
-	var total_effect_value := 0
-	
-	  # Parcourir les propriétés de la carte pour trouver les effets
-	for property in get_property_list():
-		if property.name.ends_with("_effect"):
-			var effect = get(property.name)
-			if effect is Effect:
-				total_effect_value += effect.get_effect_value()
-	
-	# Base XP selon le type et la valeur de l'effet
-	var base_xp := total_effect_value
-	
-	# Bonus selon la rareté
-	var rarity_multiplier := 1.0
-	#match rarity:
-		#Rarity.COMMON: rarity_multiplier = 1.0
-		#Rarity.UNCOMMON: rarity_multiplier = 1.2
-		#Rarity.RARE: rarity_multiplier = 1.5
-	
-	# Bonus selon le coût de la carte
-	var cost_multiplier := 1.0 + (cost * 0.1)
-	
-	return int(base_xp * rarity_multiplier * cost_multiplier)
-
-
 func play(targets: Array[Node], char_stats: CharacterStats) -> void:
 	Events.card_played.emit(self)
 	char_stats.mana -= cost
@@ -104,7 +108,6 @@ func play(targets: Array[Node], char_stats: CharacterStats) -> void:
 		if is_instance_valid(player):
 			player.set_double_next_attack(false)
 
-	add_xp(calculate_xp_gain())
 
 
 func _alive(nodes: Array[Node]) -> Array[Node]:
@@ -113,48 +116,3 @@ func _alive(nodes: Array[Node]) -> Array[Node]:
 
 func apply_effects(_targets: Array[Node], _mates: Array[Node]) -> void:
 	pass
-
-
-func add_xp(amount: int) -> void:
-	# Initialiser les données si c'est la première fois qu'on rencontre cet ID
-	if not cards_xp.has(id):
-		cards_xp[id] = {
-			"current_xp": 0,
-			"level": 1,
-			"xp_to_next_level": 100,
-			"times_played": 0
-		}
-	
-	# Mettre à jour l'XP
-	cards_xp[id].current_xp += amount
-	cards_xp[id].times_played += 1
-	
-	# Synchroniser les valeurs de l'instance avec les données partagées
-	current_xp = cards_xp[id].current_xp
-	level = cards_xp[id].level
-	xp_to_next_level = cards_xp[id].xp_to_next_level
-	times_played = cards_xp[id].times_played
-	
-	xp_updated.emit(current_xp, xp_to_next_level, level)
-	
-	# Vérifier le level up
-	while current_xp >= xp_to_next_level:
-		level_up()
-
-
-func level_up() -> void:
-	level += 1
-	current_xp -= xp_to_next_level
-	xp_to_next_level = calculate_next_level_xp()
-	
-	# Mettre à jour les données partagées
-	cards_xp[id].level = level
-	cards_xp[id].current_xp = current_xp
-	cards_xp[id].xp_to_next_level = xp_to_next_level
-	
-	card_leveled_up.emit(level)
-	xp_updated.emit(current_xp, xp_to_next_level, level)
-
-func calculate_next_level_xp() -> int:
-	# Formule basique : chaque niveau suivant nécessite 20% plus d'XP
-	return int(100 * pow(1.2, level - 1))

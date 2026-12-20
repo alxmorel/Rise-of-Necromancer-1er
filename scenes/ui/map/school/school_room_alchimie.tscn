@@ -1,9 +1,10 @@
-[gd_scene load_steps=30 format=3 uid="uid://bsofwt6f5svvf"]
+[gd_scene load_steps=31 format=3 uid="uid://bsofwt6f5svvf"]
 
 [ext_resource type="Texture2D" uid="uid://tf8ifrcvvde2" path="res://art/map/school_room/alchimie.jpg" id="1_o226f"]
 [ext_resource type="Script" path="res://scenes/ui/map/school/school_room_alchimie.gd" id="1_ss3mk"]
 [ext_resource type="PackedScene" uid="uid://cmqqc0clc2jfn" path="res://scenes/player/player_rpg.tscn" id="2_3dmmc"]
 [ext_resource type="Script" uid="uid://dci0614fqcngy" path="res://scenes/portals/room_portal.gd" id="room_portal_script"]
+[ext_resource type="Script" path="res://scenes/characters/fusion_station.gd" id="fusion_station_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gf5ha"]
 size = Vector2(104.059, 21)
@@ -390,3 +391,7 @@ scale = Vector2(13.0436, 12.3783)
 color = Color(0.753776, 0.562156, 0.298096, 1)
 energy = 1.13
 texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="FusionStation" type="Area2D" parent="."]
+position = Vector2(541, 856)
+script = ExtResource("fusion_station_script")

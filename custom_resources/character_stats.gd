@@ -53,10 +53,15 @@ func create_instance() -> Resource:
 	instance.health = max_health
 	instance.block = 0
 	instance.reset_mana()
-	# Piles indépendantes : Resource.duplicate() partagerait le même tableau de cartes,
-	# et toute carte gagnée/retirée toucherait à la fois le deck, la collection et le deck de départ.
-	instance.deck = instance.starting_deck.copy() if instance.starting_deck else CardPile.new()
-	instance.all_cards = instance.starting_deck.copy() if instance.starting_deck else CardPile.new()
+	# Chaque carte possédée est un exemplaire unique (son niveau évolue par fusion).
+	# La collection contient tous les exemplaires ; le deck en référence une partie.
+	instance.all_cards = CardPile.new()
+	instance.deck = CardPile.new()
+	if instance.starting_deck:
+		for card: Card in instance.starting_deck.cards:
+			var owned := card.make_copy()
+			instance.all_cards.cards.append(owned)
+			instance.deck.cards.append(owned)
 	instance.draw_pile = CardPile.new()
 	instance.discard = CardPile.new()
 	return instance

@@ -14,9 +14,6 @@ target = 0
 cost = 0
 is_ephemeral = false
 level = 1
-current_xp = 0
-xp_to_next_level = 100
-times_played = 0
 icon = ExtResource("1_ksu3k")
 tooltip_text = "[center]Perdez [color=\"7DDA58\"]3[/color] PV. Gagnez [color=\"FCC100\"]2[/color] Énergies.[/center]"
 sound = ExtResource("3_xm1hj")

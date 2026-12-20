@@ -14,9 +14,6 @@ target = 0
 cost = 1
 is_ephemeral = false
 level = 1
-current_xp = 0
-xp_to_next_level = 100
-times_played = 0
 icon = ExtResource("1_fhmjq")
 tooltip_text = "[center]A ce tour, la prochaine attaque est jouée [color=\"01B9B6\"]2[/color] fois[/center]"
 sound = ExtResource("2_e6pws")

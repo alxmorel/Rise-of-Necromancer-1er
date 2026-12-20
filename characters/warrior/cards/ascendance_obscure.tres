@@ -9,14 +9,11 @@ script = ExtResource("2_ow4er")
 id = "ascendance_obscure"
 title = "Essence Obscure"
 type = 2
-rarity = 2
+rarity = 3
 target = 0
 cost = 5
 is_ephemeral = false
 level = 1
-current_xp = 0
-xp_to_next_level = 100
-times_played = 0
 icon = ExtResource("1_qd7yd")
 tooltip_text = "[center]Canalise des forces sombres, [color=\"E4080A\"]doublant les dégâts[/color]  à chaque tour.[/center]"
 sound = ExtResource("3_5i4fb")

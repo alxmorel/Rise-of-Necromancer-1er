@@ -14,9 +14,6 @@ target = 0
 cost = 1
 is_ephemeral = false
 level = 1
-current_xp = 0
-xp_to_next_level = 100
-times_played = 0
 icon = ExtResource("1_4wi38")
 tooltip_text = "[center]Gagner [color=\"0044ff\"]5[/color] bloc.[/center]"
 sound = ExtResource("3_cj2ts")

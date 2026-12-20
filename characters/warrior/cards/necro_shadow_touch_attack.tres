@@ -16,9 +16,6 @@ target = 1
 cost = 1
 is_ephemeral = false
 level = 1
-current_xp = 0
-xp_to_next_level = 100
-times_played = 0
 icon = ExtResource("2_6scg0")
 tooltip_text = "[center]Inflige [color=\"E4080A\"]4[/color] dégâts et soigne [color=\"7DDA58\"]3[/color] dégâts infligés[/center]"
 sound = ExtResource("3_m1abp")

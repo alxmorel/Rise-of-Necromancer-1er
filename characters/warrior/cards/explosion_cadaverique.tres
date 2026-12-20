@@ -16,9 +16,6 @@ target = 2
 cost = 3
 is_ephemeral = false
 level = 1
-current_xp = 0
-xp_to_next_level = 100
-times_played = 0
 icon = ExtResource("1_438ty")
 tooltip_text = "[center]Fait exploser un cadavre : inflige [color=\"E4080A\"]5[/color] dégâts à tous les ennemis.[/center]"
 sound = ExtResource("3_08l8k")

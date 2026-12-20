@@ -88,7 +88,8 @@ func update_buffs() -> void:
 	update_stats()
 
 func get_damage_multiplier() -> float:
-	var total_multiplier := 1.0
+	# Talent Ombre (progression persistante)
+	var total_multiplier := Progression.get_damage_multiplier()
 	for buff in active_buffs:
 		if buff is BuffEffect and buff.active_this_turn:
 			total_multiplier *= buff.amount

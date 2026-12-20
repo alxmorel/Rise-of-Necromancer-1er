@@ -14,9 +14,6 @@ target = 1
 cost = 1
 is_ephemeral = false
 level = 1
-current_xp = 0
-xp_to_next_level = 100
-times_played = 0
 icon = ExtResource("1_1yok7")
 tooltip_text = "[center]Inflige [color=\"ff0000\"]6[/color] points de dégat.[/center]"
 sound = ExtResource("3_gr3vj")

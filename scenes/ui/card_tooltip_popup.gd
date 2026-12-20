@@ -33,7 +33,7 @@ func show_tooltip(card: Card) -> void:
 	_set_font_size(visuals.title_label, 22)
 	_set_font_size(visuals.level_label, 20)
 	_set_font_size(visuals.type_label, 20)
-	visuals.xp_progress.add_theme_font_size_override("font_size", 20)
+	visuals.stars_label.add_theme_font_size_override("normal_font_size", 20)
 
 	# Le texte est déjà lisible sur la carte agrandie : pas de doublon en dessous
 	card_description.text = card.tooltip_text

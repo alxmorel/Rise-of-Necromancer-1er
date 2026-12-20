@@ -23,6 +23,7 @@ MusicPlayer="*res://global/music_player.tscn"
 SFXPlayer="*res://global/sfx_player.tscn"
 TransitionLayer="*res://global/transition_layer.gd"
 DisplaySettings="*res://global/display_settings.gd"
+Progression="*res://global/progression.gd"
 
 [display]
 

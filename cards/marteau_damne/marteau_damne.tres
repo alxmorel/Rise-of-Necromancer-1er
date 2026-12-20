@@ -14,9 +14,6 @@ target = 1
 cost = 2
 is_ephemeral = true
 level = 1
-current_xp = 0
-xp_to_next_level = 100
-times_played = 0
 icon = ExtResource("1_sx5x6")
 tooltip_text = "[center]Éphémère. Inflige [color=\"7DDA58\"]20[/color] points de dégâts.[/center]"
 sound = ExtResource("3_5x4ox")

@@ -24,6 +24,9 @@ func start_battle(char_stats: CharacterStats) -> void:
 func start_turn() -> void:
 	turn += 1
 	character.block = 0
+	if turn == 1:
+		# Talent Os : bloc offert au premier tour
+		character.block += Progression.get_start_block()
 	character.start_turn_mana(turn)
 	
 	for player in get_tree().get_nodes_in_group("player"):

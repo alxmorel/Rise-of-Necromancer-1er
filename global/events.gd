@@ -39,5 +39,17 @@ signal battle_reward_exited
 # Treasure Room-related events
 signal treasure_room_exited
 
+# Progression-related events
+signal player_xp_changed(xp: int, xp_to_next: int, level: int)
+signal player_leveled_up(new_level: int, bonuses: Array[String])
+signal talents_changed
+signal essence_changed(amount: int)
+signal collection_changed
+signal card_discovered(card: Card)
+
+# School interactions
+signal talents_view_requested
+signal atelier_requested
+
 # Portal related events
 signal room_transition_requested(target_scene: String, direction: Vector2, spawn_point: String)

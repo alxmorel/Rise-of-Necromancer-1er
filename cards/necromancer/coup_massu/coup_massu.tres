@@ -14,9 +14,6 @@ target = 1
 cost = 2
 is_ephemeral = false
 level = 1
-current_xp = 0
-xp_to_next_level = 100
-times_played = 0
 icon = ExtResource("1_sdao6")
 tooltip_text = "[center]Inflige [color=\"7DDA58\"]8[/color] points de dégâts. Applique [color=\"ff0000\"]2[/color] Vulnérabilités. [/center]"
 sound = ExtResource("3_cggu7")

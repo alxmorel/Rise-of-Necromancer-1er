@@ -14,9 +14,6 @@ target = 0
 cost = 1
 is_ephemeral = false
 level = 1
-current_xp = 0
-xp_to_next_level = 100
-times_played = 0
 icon = ExtResource("1_lx6k8")
 tooltip_text = "[center]Gagnez [color=\"D2A063\"]8[/color] Bloc. Piochez [color=\"01B9B6\"]1[/color] carte.[/center]"
 sound = ExtResource("3_08lba")
