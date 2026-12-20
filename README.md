@@ -14,10 +14,18 @@ se déclenchent dans les hautes herbes.
 
 | Action | Touche |
 | --- | --- |
-| Se déplacer | Flèches |
+| Se déplacer | ZQSD (WASD en QWERTY) ou flèches |
 | Parler à un PNJ | Espace |
 | Jouer une carte | Glisser la carte vers le centre de l'écran, puis viser un ennemi si la carte a une cible |
 | Annuler une carte | Clic droit, ou ramener la souris sur la main |
+
+## Règles en bref
+
+- Les zones hostiles (couvertes de brouillard) déclenchent des combats aléatoires quand on s'y déplace.
+- Points d'action (PA) : 3 au premier tour, +1 par tour, jusqu'à 6. Réglable dans
+  `characters/warrior/warrior.tres` (`starting_mana`, `mana_gain_per_turn`, `max_mana`).
+- Musiques : une playlist pour l'exploration (`EXPLORATION_MUSIC` dans `scenes/run/run.gd`) et une
+  pour les combats (`music_playlist` dans `scenes/battle/battle.gd`). Changer de salle ne relance pas la musique.
 
 ## Structure
 
@@ -44,5 +52,4 @@ du modèle de départ du projet.
 - Ennemi araignée (`enemies/spider/`, `battles/tier_0_spider.tscn`) : complet, mais absent des rencontres
 - Action « piège à ressort » du gobelin (`enemies/gobelin/gobelin_spring_trap_action.gd`) : son manquant, pas assignée à une IA
 - Fonds bibliothèque, salle commune et ruines (`art/map/school_room/`)
-- Musiques `Goblins at Dawn` et `Reloaded Installer`
 - Plugin PixelPen (`addons/net.yarvis.pixel_pen`), désactivé dans les paramètres du projet

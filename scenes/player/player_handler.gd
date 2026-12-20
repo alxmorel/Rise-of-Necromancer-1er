@@ -7,6 +7,7 @@ const HAND_DISCARD_INTERVAL := 0.25
 @export var hand: Hand
 
 var character: CharacterStats
+var turn := 0
 
 func _ready() -> void:
 	Events.card_played.connect(_on_card_played)
@@ -17,11 +18,13 @@ func start_battle(char_stats: CharacterStats) -> void:
 	character.draw_pile = character.deck.duplicate(true)
 	character.draw_pile.shuffle()
 	character.discard = CardPile.new()
+	turn = 0
 	start_turn()
 	
 func start_turn() -> void:
+	turn += 1
 	character.block = 0
-	character.reset_mana()
+	character.start_turn_mana(turn)
 	
 	for player in get_tree().get_nodes_in_group("player"):
 		player.update_buffs()

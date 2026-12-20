@@ -1,13 +1,10 @@
 [gd_scene load_steps=41 format=3 uid="uid://cghguvg6iuo70"]
 
 [ext_resource type="Texture2D" uid="uid://dtoj8vxe8msqq" path="res://art/map/school_room/cour_exterieure.jpg" id="1_33286"]
-[ext_resource type="Script" path="res://scenes/ui/map/school/school_room_cour_exterieur.gd" id="1_eilfo"]
-[ext_resource type="AudioStream" uid="uid://qbdh0cyyna0r" path="res://art/sfx/exterieur_music.mp3" id="2_gtl1e"]
 [ext_resource type="PackedScene" uid="uid://cmqqc0clc2jfn" path="res://scenes/player/player_rpg.tscn" id="3_fw8ph"]
 [ext_resource type="Script" path="res://custom_resources/battle_stats.gd" id="4_hdrhc"]
 [ext_resource type="Script" path="res://scenes/ui/map/school/hostile_zone.gd" id="4_ntnn3"]
 [ext_resource type="Resource" uid="uid://d2hlf3x02wf5k" path="res://battles/tier_0_gobelins2.tres" id="5_lx070"]
-[ext_resource type="Texture2D" uid="uid://b7dhkvo2gwiab" path="res://art/nuage.png" id="6_fr8n0"]
 [ext_resource type="Resource" uid="uid://bwfpe6h1gathb" path="res://battles/tier_0_rock.tres" id="6_wd7jh"]
 [ext_resource type="Resource" uid="uid://up25r6gqdc28" path="res://battles/tier_1_gobelin2_rock1.tres" id="7_smbyt"]
 [ext_resource type="Resource" uid="uid://k0qphxu6h7uo" path="res://battles/tier_2_gobelins3_rock2.tres" id="8_l3vq4"]
@@ -29,34 +26,6 @@ size = Vector2(99.4044, 21)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sg65y"]
 size = Vector2(206.509, 12.559)
-
-[sub_resource type="Curve" id="Curve_amg1d"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_m6gbn"]
-curve = SubResource("Curve_amg1d")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mnuge"]
-particle_flag_disable_z = true
-emission_shape = 1
-emission_sphere_radius = 10.75
-direction = Vector3(0, 0, 0)
-spread = 180.0
-initial_velocity_min = 20.0
-initial_velocity_max = 45.0
-angular_velocity_min = -1.60933e-05
-angular_velocity_max = -1.60933e-05
-orbit_velocity_min = 9.49949e-08
-orbit_velocity_max = 9.49949e-08
-radial_velocity_min = -2.23517e-05
-radial_velocity_max = -2.23517e-05
-gravity = Vector3(0, 0, 0)
-damping_min = 34.74
-damping_max = 42.432
-scale_max = 2.0
-turbulence_noise_strength = 16.73
-turbulence_influence_over_life = SubResource("CurveTexture_m6gbn")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iq4sr"]
 
@@ -112,8 +81,6 @@ size = Vector2(78.0735, 436.907)
 
 [node name="SchoolCourExterieur" type="Node2D"]
 rotation = 0.00122993
-script = ExtResource("1_eilfo")
-background_music = ExtResource("2_gtl1e")
 
 [node name="PointLights" type="Node2D" parent="."]
 scale = Vector2(2.16054, 2.16054)
@@ -320,27 +287,6 @@ color = Color(1, 1, 1, 0)
 polygon = PackedVector2Array(0, 0, 200, 0, 200, 100, 0, 100)
 script = ExtResource("11_y60j2")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
-modulate = Color(0.352941, 0.219608, 0.4, 0.376471)
-top_level = true
-light_mask = 3
-position = Vector2(1511.79, 639.141)
-scale = Vector2(3.67055, 3.67055)
-emitting = false
-amount = 35
-process_material = SubResource("ParticleProcessMaterial_mnuge")
-texture = ExtResource("6_fr8n0")
-lifetime = 999999.0
-one_shot = true
-preprocess = 3.0
-explosiveness = 1.0
-
-[node name="Player" parent="." instance=ExtResource("3_fw8ph")]
-light_mask = 2
-position = Vector2(1017.18, 1770.75)
-collision_layer = 40
-collision_mask = 48
-
 [node name="HostileZone" type="Area2D" parent="."]
 collision_mask = 9
 script = ExtResource("4_ntnn3")
@@ -351,6 +297,12 @@ battle_stats = Array[ExtResource("4_hdrhc")]([ExtResource("5_lx070"), ExtResourc
 position = Vector2(1511.74, 604.141)
 scale = Vector2(38.0522, 41.9297)
 shape = SubResource("CircleShape2D_iq4sr")
+
+[node name="Player" parent="." instance=ExtResource("3_fw8ph")]
+light_mask = 2
+position = Vector2(1017.18, 1770.75)
+collision_layer = 40
+collision_mask = 48
 
 [node name="GeneralCollision" type="StaticBody2D" parent="."]
 scale = Vector2(2.07737, 2.07737)

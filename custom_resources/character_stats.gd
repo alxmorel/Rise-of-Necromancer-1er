@@ -10,6 +10,11 @@ extends Stats
 @export var starting_deck: CardPile
 @export var draftable_cards: CardPile
 @export var card_per_turn: int
+## PA disponibles au premier tour d'un combat
+@export var starting_mana := 3
+## PA gagnés en plus à chaque nouveau tour
+@export var mana_gain_per_turn := 1
+## Plafond de PA par tour
 @export var max_mana: int
 @export var all_cards: CardPile
 @export var deck: CardPile
@@ -17,6 +22,8 @@ extends Stats
 @export var draw_pile: CardPile
 
 var mana: int : set = set_mana
+## PA maximum du tour en cours (augmente au fil du combat jusqu'à max_mana)
+var turn_max_mana: int
 
 
 func set_mana(value: int) -> void:
@@ -26,6 +33,15 @@ func set_mana(value: int) -> void:
 
 func reset_mana() -> void:
 	mana = max_mana
+
+
+func get_turn_max_mana(turn: int) -> int:
+	return mini(starting_mana + (turn - 1) * mana_gain_per_turn, max_mana)
+
+
+func start_turn_mana(turn: int) -> void:
+	turn_max_mana = get_turn_max_mana(turn)
+	mana = turn_max_mana
 	
 	
 func can_play_card(card: Card) -> bool:

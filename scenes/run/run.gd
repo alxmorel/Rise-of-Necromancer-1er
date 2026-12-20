@@ -7,6 +7,12 @@ const MAP_SCENE := preload("res://scenes/ui/map/school/school_room_cour_exterieu
 const SHOP_SCENE := preload("res://scenes/ui/map/school/shop.tscn")
 const FALLBACK_GOLD_REWARD := 77
 
+## Musiques jouées pendant l'exploration (tirées au hasard, sans relance entre les salles)
+const EXPLORATION_MUSIC: Array[AudioStream] = [
+	preload("res://art/sfx/exterieur_music.mp3"),
+	preload("res://art/Reloaded Installer .mp3"),
+]
+
 @export var run_startup: RunStartup
 @onready var gold_ui = %GoldUI
 
@@ -71,6 +77,8 @@ func _change_view(scene: PackedScene) -> Node:
 	get_tree().paused = false
 	var new_view := scene.instantiate()
 	current_view.add_child(new_view)
+	if new_view.has_node("Player"):
+		MusicPlayer.play_playlist(EXPLORATION_MUSIC)
 	#map.hide_map()
 	 # Connecter les portails si présents
 	for portal in new_view.get_tree().get_nodes_in_group("portals"):

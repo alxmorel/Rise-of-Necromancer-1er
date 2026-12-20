@@ -98,15 +98,15 @@ func process_player_input():
 	
 	# Vérifier les appuis uniques (just_pressed)
 	if input_direction.y == 0:
-		just_pressed_direction.x = int(Input.is_action_just_pressed("ui_right")) - int(Input.is_action_just_pressed("ui_left"))
+		just_pressed_direction.x = int(Input.is_action_just_pressed("move_right")) - int(Input.is_action_just_pressed("move_left"))
 	if input_direction.x == 0:
-		just_pressed_direction.y = int(Input.is_action_just_pressed("ui_down")) - int(Input.is_action_just_pressed("ui_up"))
+		just_pressed_direction.y = int(Input.is_action_just_pressed("move_down")) - int(Input.is_action_just_pressed("move_up"))
 	
 	# Vérifier les touches maintenues
 	if input_direction.y == 0:
-		new_input_direction.x = int(Input.is_action_pressed("ui_right")) - int(Input.is_action_pressed("ui_left"))
+		new_input_direction.x = int(Input.is_action_pressed("move_right")) - int(Input.is_action_pressed("move_left"))
 	if input_direction.x == 0:
-		new_input_direction.y = int(Input.is_action_pressed("ui_down")) - int(Input.is_action_pressed("ui_up"))
+		new_input_direction.y = int(Input.is_action_pressed("move_down")) - int(Input.is_action_pressed("move_up"))
 
 	if new_input_direction != Vector2.ZERO:
 		if just_pressed_direction != Vector2.ZERO and just_pressed_direction != last_direction:

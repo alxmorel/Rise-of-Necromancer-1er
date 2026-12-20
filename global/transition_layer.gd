@@ -23,9 +23,9 @@ func transition_in(duration: float = 1.5) -> void:
 	
 	get_tree().root.add_child(current_layer)
 
-	# Jouer le son de transition
+	# Couper la musique d'exploration et jouer le son de transition
 	MusicPlayer.stop()
-	MusicPlayer.play(music_transi, true)
+	SFXPlayer.play(music_transi)
 	
 	
 	var tween = create_tween()

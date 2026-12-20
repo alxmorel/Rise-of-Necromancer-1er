@@ -2,7 +2,10 @@ class_name Battle
 extends Node2D
 
 @export var char_stats: CharacterStats
-@export var music: AudioStream = preload("res://art/sfx/Dungeon Whispers.mp3")
+@export var music_playlist: Array[AudioStream] = [
+	preload("res://art/sfx/Dungeon Whispers.mp3"),
+	preload("res://art/sfx/Goblins at Dawn.mp3"),
+]
 
 @onready var battle_ui : BattleUI = $BattleUI
 @onready var player_handler : PlayerHandler = $PlayerHandler
@@ -21,7 +24,6 @@ func _ready() -> void:
 	var new_stats = char_stats.duplicate()
 	new_stats.health = char_stats.max_health
 	new_stats.block = 0
-	new_stats.mana = char_stats.max_mana
 	
 	# Conserver les références aux decks existants
 	new_stats.all_cards = char_stats.all_cards
@@ -56,9 +58,7 @@ func _ready() -> void:
 	
 func start_battle(stats: CharacterStats) -> void:
 	get_tree().paused = false
-	if music:
-		MusicPlayer.stop()
-		MusicPlayer.play(music, true)
+	MusicPlayer.play_playlist(music_playlist)
 	enemy_handler.reset_enemy_actions()
 	player_handler.start_battle(stats)
 	#TODO Initialise card pile and button stuff
