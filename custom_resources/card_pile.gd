@@ -5,6 +5,12 @@ signal card_pile_size_changed(cards_amount)
 
 @export var cards: Array[Card] = []
 
+## Copie indépendante : nouveau tableau (les cartes elles-mêmes restent partagées)
+func copy() -> CardPile:
+	var pile := CardPile.new()
+	pile.cards = cards.duplicate()
+	return pile
+
 func empty() -> bool:
 	return cards.is_empty()
 

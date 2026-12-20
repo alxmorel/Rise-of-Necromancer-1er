@@ -2,7 +2,8 @@ class_name CardPileView
 extends Control
 
 const CARD_MENU_UI_SCENE := preload("res://scenes/ui/card_menu_ui.tscn")
-#const WARNING_POPUP_SCENE = preload("res://scenes/ui/warning_popup.gd")
+const DECK_SIZE := 10
+const MENU_CARD_SIZE := Vector2(130, 190)
 
 @export var deck_pile: CardPile
 @export var card_pile: CardPile
@@ -12,6 +13,9 @@ const CARD_MENU_UI_SCENE := preload("res://scenes/ui/card_menu_ui.tscn")
 @onready var card_tooltip_popup = %CardTooltipPopup
 @onready var back_button = %BackButton
 @onready var deck_cards = %DeckCards
+@onready var deck_section = %DeckSection
+@onready var deck_label: Label = %DeckLabel
+@onready var collection_label: Label = %CollectionLabel
 @onready var warning_popup: WarningPopup = $WarningPopup
 
 func _ready():
@@ -29,11 +33,13 @@ func _ready():
 		warning_popup.hide()
 	
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		if card_tooltip_popup.visible:
-			card_tooltip_popup.hide_tooltip()
-		else:
-			hide()
+	if not visible or not event.is_action_pressed("ui_cancel"):
+		return
+	if card_tooltip_popup.visible:
+		card_tooltip_popup.hide_tooltip()
+	else:
+		# Même vérification que le bouton Retour (deck de 10 cartes obligatoire)
+		_on_back_button_pressed()
 
 
 func show_current_view(new_title: String, randomized: bool = false, show_deck: bool = true, editable: bool = false)-> void:
@@ -46,7 +52,7 @@ func show_current_view(new_title: String, randomized: bool = false, show_deck: b
 	card_tooltip_popup.hide_tooltip()
 	title.text = new_title
 	
-	deck_cards.get_parent().visible = show_deck
+	deck_section.visible = show_deck
 	
 	if not show_deck:
 	# Mode simple pour draw_pile et discard_pile
@@ -116,7 +122,7 @@ func _update_view_deck(randomized: bool) -> void:
 	for card in _deck_cards:
 		var new_card := CARD_MENU_UI_SCENE.instantiate() as CardMenuUI
 		deck_cards.add_child(new_card)
-		new_card.custom_minimum_size = Vector2(180, 200)
+		new_card.custom_minimum_size = MENU_CARD_SIZE
 		new_card.card = card
 		new_card.tooltip_requested.connect(card_tooltip_popup.show_tooltip)
 		new_card.set_count(0)
@@ -125,11 +131,17 @@ func _update_view_deck(randomized: bool) -> void:
 		new_card.remove_from_deck_requested.connect(_on_remove_from_deck_requested)
 
 
+	deck_label.text = "Deck (%d/%d) - cliquez sur - pour retirer une carte" % [_deck_cards.size(), DECK_SIZE]
+	if card_counts.is_empty():
+		collection_label.text = "Collection - aucune autre carte (gagnez-en en combat)"
+	else:
+		collection_label.text = "Collection - cliquez sur + pour ajouter au deck"
+
 	# Afficher les cartes restantes avec leur compte
 	for card_data in card_counts.values():
 		var new_card := CARD_MENU_UI_SCENE.instantiate() as CardMenuUI
 		cards.add_child(new_card)
-		new_card.custom_minimum_size = Vector2(180, 250)
+		new_card.custom_minimum_size = MENU_CARD_SIZE
 		new_card.card = card_data["card"]
 		new_card.tooltip_requested.connect(card_tooltip_popup.show_tooltip)
 		new_card.set_count(card_data["count"])
@@ -146,7 +158,7 @@ func _on_remove_from_deck_requested(card: Card) -> void:
 	if card_index != -1:
 		# Retirer la carte du deck
 		deck_pile.cards.remove_at(card_index)
-		deck_pile.card_pile_size_changed.emit(card_pile.cards.size())
+		deck_pile.card_pile_size_changed.emit(deck_pile.cards.size())
 		
 		# Nettoyer l'affichage actuel
 		for child in deck_cards.get_children():
@@ -158,13 +170,13 @@ func _on_remove_from_deck_requested(card: Card) -> void:
 		_update_view_deck(false)
 
 func _on_add_to_deck_requested(card: Card) -> void:
-	if deck_pile.cards.size() >= 10:  # Limite de 10 cartes dans le deck
-		warning_popup.show_message("Le deck ne peut pas contenir plus de 10 cartes !")
+	if deck_pile.cards.size() >= DECK_SIZE:
+		warning_popup.show_message("Le deck ne peut pas contenir plus de %d cartes !" % DECK_SIZE)
 		return
 		
 	# Ajouter la carte au deck
 	deck_pile.add_card(card)
-	deck_pile.card_pile_size_changed.emit(card_pile.cards.size())
+	deck_pile.card_pile_size_changed.emit(deck_pile.cards.size())
 	
 	# Nettoyer l'affichage actuel
 	for child in deck_cards.get_children():
@@ -177,9 +189,9 @@ func _on_add_to_deck_requested(card: Card) -> void:
 
 
 func _on_back_button_pressed() -> void:
-	if deck_pile and deck_cards.get_parent().visible:
-		if deck_pile.cards.size() < 10:
-			warning_popup.show_message("Votre deck doit contenir 10 cartes !")
+	if deck_pile and deck_section.visible:
+		if deck_pile.cards.size() < DECK_SIZE:
+			warning_popup.show_message("Votre deck doit contenir %d cartes !" % DECK_SIZE)
 			return
 	
 	# Si le deck est complet ou si on n'est pas en mode deck (draw_pile/discard_pile)
