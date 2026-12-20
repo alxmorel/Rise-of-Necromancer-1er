@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=4 format=3 uid="uid://crg8mdkjvdoeg"]
+
+[ext_resource type="Texture2D" uid="uid://b7smqcsg8vo1n" path="res://cards/refuge_ames/refuge_ames.jpeg" id="1_lx6k8"]
+[ext_resource type="Script" path="res://cards/refuge_ames/refuge_ames.gd" id="2_o33gy"]
+[ext_resource type="AudioStream" uid="uid://dm4i6vhf57m05" path="res://cards/refuge_ames/refuge_ames.wav" id="3_08lba"]
+
+[resource]
+script = ExtResource("2_o33gy")
+id = "refuge_ames"
+title = "Refuge d'Âmes"
+type = 3
+rarity = 0
+target = 0
+cost = 1
+is_ephemeral = false
+level = 1
+current_xp = 0
+xp_to_next_level = 100
+times_played = 0
+icon = ExtResource("1_lx6k8")
+tooltip_text = "[center]Gagnez [color=\"D2A063\"]8[/color] Bloc. Piochez [color=\"01B9B6\"]1[/color] carte.[/center]"
+sound = ExtResource("3_08lba")

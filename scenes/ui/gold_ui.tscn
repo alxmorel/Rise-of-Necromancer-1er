@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://dk1rwypkrucdd"]
+
+[ext_resource type="Texture2D" uid="uid://dnt81om70ubm5" path="res://art/gold_no_border.png" id="1_6qp54"]
+[ext_resource type="Script" path="res://scenes/ui/gold_ui.gd" id="1_7i6xx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_068xm"]
+font_size = 20
+
+[node name="GoldUI" type="HBoxContainer"]
+offset_right = 53.0
+offset_bottom = 20.0
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+script = ExtResource("1_7i6xx")
+
+[node name="Icon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("1_6qp54")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+size_flags_vertical = 1
+text = "999"
+label_settings = SubResource("LabelSettings_068xm")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,129 @@
+[gd_scene load_steps=9 format=3 uid="uid://b47ldwt3slqh7"]
+
+[ext_resource type="SpriteFrames" uid="uid://bkhioj6ggdly6" path="res://characters/warrior/warrior_sprite_frames.tres" id="1_modww"]
+[ext_resource type="Script" path="res://scenes/ui/main_menu.gd" id="1_r12fg"]
+[ext_resource type="SpriteFrames" uid="uid://cu0gkoddntf8p" path="res://enemies/rock/rock_enemy_sprite_frames.tres" id="2_a5ap1"]
+[ext_resource type="Texture2D" uid="uid://0uypexan6xrd" path="res://art/gobelin_enemy.png" id="3_tm7fc"]
+
+[sub_resource type="Gradient" id="Gradient_0f4sj"]
+colors = PackedColorArray(0.305615, 0.000500849, 0.425691, 1, 0.0478608, 2.50536e-05, 0.0824888, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yl2qf"]
+gradient = SubResource("Gradient_0f4sj")
+width = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_2horx"]
+line_spacing = 15.0
+font_size = 48
+shadow_size = 5
+shadow_color = Color(0.645707, 0.954774, 0.728059, 0.513726)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yiiff"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_tm7fc")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r12fg")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_yl2qf")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -193.0
+offset_right = 149.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Dungeon 
+Deck Riser"
+label_settings = SubResource("LabelSettings_2horx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = 22.0
+offset_right = 90.0
+offset_bottom = 186.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Continue" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "Continuer"
+
+[node name="NewRun" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "Nouvelle partie"
+
+[node name="Exit" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "Quitter"
+
+[node name="Necromancien" type="AnimatedSprite2D" parent="."]
+modulate = Color(0.912289, 0.912289, 0.912289, 1)
+position = Vector2(132, 467)
+scale = Vector2(1.72, 1.72)
+sprite_frames = ExtResource("1_modww")
+animation = &"idle"
+
+[node name="EnemyRock" type="AnimatedSprite2D" parent="."]
+modulate = Color(0.733005, 0.733005, 0.733005, 1)
+position = Vector2(902, 430)
+scale = Vector2(1.72, 1.72)
+sprite_frames = ExtResource("2_a5ap1")
+animation = &"idle"
+
+[node name="Gobelin" type="AnimatedSprite2D" parent="."]
+modulate = Color(0.796243, 0.796243, 0.796243, 1)
+position = Vector2(732.54, 500.08)
+scale = Vector2(1.11781, 1.11781)
+sprite_frames = SubResource("SpriteFrames_yiiff")
+animation = &"idle"
+
+[connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="VBoxContainer/NewRun" to="." method="_on_new_run_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

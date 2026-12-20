@@ -1,0 +1,213 @@
+[gd_scene load_steps=24 format=3 uid="uid://cictlmtm1ldex"]
+
+[ext_resource type="Script" path="res://scenes/battle/battle.gd" id="1_2rs27"]
+[ext_resource type="Texture2D" uid="uid://cqorgbom5ter3" path="res://art/dongeon background.jpg" id="1_hsbvx"]
+[ext_resource type="Script" path="res://scenes/ui/hand.gd" id="2_340qk"]
+[ext_resource type="PackedScene" uid="uid://b5vp0wxw673tw" path="res://scenes/enemy/enemy.tscn" id="2_w07qw"]
+[ext_resource type="PackedScene" uid="uid://dvfwnq25jc4mb" path="res://scenes/card_target_selector/card_target_selector.tscn" id="3_q4r7m"]
+[ext_resource type="Script" path="res://scenes/enemy/enemy_handler.gd" id="4_k5fao"]
+[ext_resource type="Script" path="res://scenes/ui/battle_ui.gd" id="6_3ubro"]
+[ext_resource type="Resource" uid="uid://7887kubmy1uj" path="res://enemies/rock/rock_enemy.tres" id="6_a1kib"]
+[ext_resource type="Script" path="res://scenes/player/player_handler.gd" id="8_1qfao"]
+[ext_resource type="Resource" uid="uid://b0aivnxodq6qn" path="res://enemies/gobelin/gobelin_enemy.tres" id="8_gjg2m"]
+[ext_resource type="PackedScene" uid="uid://bpmf4xtr1y70u" path="res://scenes/player/player.tscn" id="8_lwh8j"]
+[ext_resource type="PackedScene" uid="uid://by2vw41rep43l" path="res://scenes/card_ui/mana_ui.tscn" id="10_ljx0y"]
+[ext_resource type="Resource" uid="uid://dmuv8gqpt4fhq" path="res://characters/warrior/warrior.tres" id="11_qtsh7"]
+[ext_resource type="PackedScene" uid="uid://cuqry664coqu3" path="res://scenes/ui/tooltip.tscn" id="12_4iqq3"]
+[ext_resource type="Theme" uid="uid://dpi4k2b2tkxb3" path="res://main_theme.tres" id="13_mo8af"]
+[ext_resource type="Script" path="res://scenes/ui/red_flash.gd" id="15_p6dro"]
+[ext_resource type="PackedScene" uid="uid://d34x5areh8sct" path="res://scenes/ui/battle_over_panel.tscn" id="17_1hut1"]
+[ext_resource type="PackedScene" uid="uid://bcushbm0b83of" path="res://scenes/ui/card_pile_opener.tscn" id="17_3xiiv"]
+[ext_resource type="Texture2D" uid="uid://bwufhf8o2hcun" path="res://art/discard_pile_no_bg.png" id="19_hxiy8"]
+[ext_resource type="PackedScene" uid="uid://d052vv2himbqh" path="res://scenes/ui/card_pile_view.tscn" id="22_8rmpx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kog8u"]
+size = Vector2(1029, 452)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yyv2d"]
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_uynu8"]
+font_size = 18
+
+[node name="Battle" type="Node2D"]
+script = ExtResource("1_2rs27")
+char_stats = ExtResource("11_qtsh7")
+metadata/_edit_lock_ = true
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.666569, 0.666569, 0.666569, 1)
+texture_filter = 1
+position = Vector2(-5.96046e-08, 0)
+scale = Vector2(0.642141, 0.628931)
+texture = ExtResource("1_hsbvx")
+centered = false
+
+[node name="CardDropArea" type="Area2D" parent="."]
+position = Vector2(-1, 11)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CardDropArea"]
+position = Vector2(514.5, 215)
+shape = SubResource("RectangleShape2D_kog8u")
+debug_color = Color(0, 0.6, 0.701961, 0.12549)
+
+[node name="EnemyHandler" type="Node2D" parent="."]
+script = ExtResource("4_k5fao")
+
+[node name="GobelinEnemy" parent="EnemyHandler" instance=ExtResource("2_w07qw")]
+position = Vector2(515, 337)
+scale = Vector2(1.58631, 1.58631)
+stats = ExtResource("8_gjg2m")
+
+[node name="GobelinEnemy2" parent="EnemyHandler" instance=ExtResource("2_w07qw")]
+position = Vector2(663, 378)
+scale = Vector2(1.5931, 1.5931)
+stats = ExtResource("8_gjg2m")
+
+[node name="RockEnemy" parent="EnemyHandler" instance=ExtResource("2_w07qw")]
+position = Vector2(823, 374)
+scale = Vector2(1.57077, 1.57077)
+stats = ExtResource("6_a1kib")
+
+[node name="Player" parent="." instance=ExtResource("8_lwh8j")]
+position = Vector2(266, 339)
+scale = Vector2(1.54288, 1.54288)
+
+[node name="CardTargetSelector" parent="." instance=ExtResource("3_q4r7m")]
+
+[node name="PlayerHandler" type="Node" parent="." node_paths=PackedStringArray("hand") groups=["player_handler"]]
+script = ExtResource("8_1qfao")
+hand = NodePath("../BattleUI/Hand")
+
+[node name="BattleUI" type="CanvasLayer" parent="." groups=["ui_layer"]]
+script = ExtResource("6_3ubro")
+
+[node name="Hand" type="HBoxContainer" parent="BattleUI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -218.0
+offset_top = -137.0
+offset_right = 218.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 20
+alignment = 1
+script = ExtResource("2_340qk")
+
+[node name="ManaUI" parent="BattleUI" instance=ExtResource("10_ljx0y")]
+offset_left = 17.0
+offset_top = -60.0
+offset_right = 97.0
+offset_bottom = -20.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+char_stats = ExtResource("11_qtsh7")
+
+[node name="Tooltip" parent="BattleUI" instance=ExtResource("12_4iqq3")]
+offset_left = -147.0
+offset_top = 14.0
+offset_right = 147.0
+offset_bottom = 160.0
+
+[node name="EndTurnButton" type="Button" parent="BattleUI"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -143.0
+offset_top = -59.0
+offset_right = -23.0
+offset_bottom = -19.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("13_mo8af")
+text = "End Turn"
+
+[node name="DrawPileButton" parent="BattleUI" node_paths=PackedStringArray("counter") instance=ExtResource("17_3xiiv")]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 113.0
+offset_top = -70.0
+offset_right = 173.0
+offset_bottom = -10.0
+grow_vertical = 0
+counter = NodePath("Counter")
+
+[node name="Counter" type="Label" parent="BattleUI/DrawPileButton"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 34.0
+offset_right = 82.0
+offset_bottom = 49.0
+text = "99"
+label_settings = SubResource("LabelSettings_yyv2d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DiscardPileButton" parent="BattleUI" node_paths=PackedStringArray("counter") instance=ExtResource("17_3xiiv")]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 803.0
+offset_top = -70.0
+offset_right = 863.0
+offset_bottom = -10.0
+grow_vertical = 0
+texture_normal = ExtResource("19_hxiy8")
+counter = NodePath("Counter")
+
+[node name="Counter" type="Label" parent="BattleUI/DiscardPileButton"]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 34.0
+offset_right = 33.0
+offset_bottom = 49.0
+text = "99"
+label_settings = SubResource("LabelSettings_uynu8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RedFlash" type="CanvasLayer" parent="."]
+layer = 2
+script = ExtResource("15_p6dro")
+
+[node name="ColorRect" type="ColorRect" parent="RedFlash"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.403922, 0.388235, 0)
+
+[node name="Timer" type="Timer" parent="RedFlash"]
+wait_time = 0.1
+one_shot = true
+
+[node name="BattleOverLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="BattleOverPanel" parent="BattleOverLayer" instance=ExtResource("17_1hut1")]
+visible = false
+
+[node name="CardPileViews" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="DrawPileView" parent="CardPileViews" instance=ExtResource("22_8rmpx")]
+unique_name_in_owner = true
+visible = false
+
+[node name="DiscardPileView" parent="CardPileViews" instance=ExtResource("22_8rmpx")]
+unique_name_in_owner = true
+visible = false

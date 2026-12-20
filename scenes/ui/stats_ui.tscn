@@ -1,0 +1,143 @@
+[gd_scene load_steps=10 format=3 uid="uid://dopqmyvchydjm"]
+
+[ext_resource type="Theme" uid="uid://dpi4k2b2tkxb3" path="res://main_theme.tres" id="1_o38v4"]
+[ext_resource type="Texture2D" uid="uid://b1ch7neg865pp" path="res://art/shield30px.png" id="2_1vorj"]
+[ext_resource type="Script" path="res://scenes/ui/stats_ui.gd" id="2_1x5u1"]
+[ext_resource type="Texture2D" uid="uid://ds5nny7fvvwua" path="res://art/health30px.png" id="3_g338l"]
+[ext_resource type="Texture2D" uid="uid://6eel3s7wxclm" path="res://art/muscle.png" id="5_of4js"]
+[ext_resource type="Texture2D" uid="uid://dblynh6ym8o77" path="res://art/vulnerable.png" id="6_78nex"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k545v"]
+bg_color = Color(1.10701e-06, 0.715276, 0.410694, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rq01v"]
+font_size = 15
+
+[sub_resource type="LabelSettings" id="LabelSettings_08ip5"]
+font_size = 15
+
+[node name="StatsUI" type="VBoxContainer"]
+custom_minimum_size = Vector2(120, 72)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -512.0
+offset_right = -392.0
+offset_bottom = 72.0
+grow_horizontal = 2
+theme = ExtResource("1_o38v4")
+theme_override_constants/separation = 12
+alignment = 1
+script = ExtResource("2_1x5u1")
+
+[node name="Health" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HealthImage" type="TextureRect" parent="Health"]
+layout_mode = 2
+texture = ExtResource("3_g338l")
+stretch_mode = 5
+
+[node name="HealthContainer" type="Control" parent="Health"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HealthProgress" type="ProgressBar" parent="Health/HealthContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/fill = SubResource("StyleBoxFlat_k545v")
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="Health/HealthContainer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -8.0
+offset_right = 6.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+text = "4"
+label_settings = SubResource("LabelSettings_rq01v")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Block" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="BlockImage" type="TextureRect" parent="VBoxContainer/Block"]
+layout_mode = 2
+texture = ExtResource("2_1vorj")
+stretch_mode = 5
+
+[node name="BlockLabel" type="Label" parent="VBoxContainer/Block"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "6"
+label_settings = SubResource("LabelSettings_08ip5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buff" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="BuffImage" type="TextureRect" parent="VBoxContainer/Buff"]
+layout_mode = 2
+texture = ExtResource("5_of4js")
+stretch_mode = 5
+
+[node name="BuffLabel" type="Label" parent="VBoxContainer/Buff"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "6"
+label_settings = SubResource("LabelSettings_08ip5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Vulnerable" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="VulnerableImage" type="TextureRect" parent="VBoxContainer/Vulnerable"]
+layout_mode = 2
+texture = ExtResource("6_78nex")
+stretch_mode = 5
+
+[node name="VulnerableLabel" type="Label" parent="VBoxContainer/Vulnerable"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "6"
+label_settings = SubResource("LabelSettings_08ip5")
+horizontal_alignment = 1
+vertical_alignment = 1

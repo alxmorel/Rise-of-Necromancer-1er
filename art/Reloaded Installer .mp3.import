@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://drqpabwnat048"
+path="res://.godot/imported/Reloaded Installer .mp3-f5ba5ae9409dba60ae724f4b52022ca1.mp3str"
+
+[deps]
+
+source_file="res://art/Reloaded Installer .mp3"
+dest_files=["res://.godot/imported/Reloaded Installer .mp3-f5ba5ae9409dba60ae724f4b52022ca1.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

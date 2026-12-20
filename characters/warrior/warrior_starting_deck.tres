@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardPile" load_steps=13 format=3 uid="uid://cyorhmdn7ygk1"]
+
+[ext_resource type="Script" path="res://custom_resources/card.gd" id="1_m184o"]
+[ext_resource type="Script" path="res://custom_resources/card_pile.gd" id="2_keswu"]
+[ext_resource type="Resource" uid="uid://crg8mdkjvdoeg" path="res://cards/refuge_ames/refuge_ames.tres" id="2_qm2xj"]
+[ext_resource type="Resource" uid="uid://p4orq13o1amm" path="res://characters/warrior/cards/warrior_axe_attack.tres" id="3_22pkb"]
+[ext_resource type="Resource" uid="uid://burpud7s43njm" path="res://cards/necromancer/coup_massu/coup_massu.tres" id="3_nipon"]
+[ext_resource type="Resource" uid="uid://byj2ksokpyv71" path="res://characters/warrior/cards/explosion_cadaverique.tres" id="3_px4dm"]
+[ext_resource type="Resource" uid="uid://b0hokv7gp0obu" path="res://characters/warrior/cards/ascendance_obscure.tres" id="4_jk5au"]
+[ext_resource type="Resource" uid="uid://bvrodox72n32n" path="res://cards/necromancer/reorganize_potion/reorganize_potion.tres" id="4_mtrno"]
+[ext_resource type="Resource" uid="uid://bpidg7q84pgwa" path="res://cards/double_frappe/double_frappe.tres" id="6_m6fe5"]
+[ext_resource type="Resource" uid="uid://h5axk2d7isvx" path="res://cards/Pacte de Sang/pacte_sang.tres" id="9_jwxco"]
+[ext_resource type="Resource" uid="uid://bkdik8ma0ymav" path="res://cards/marteau_damne/marteau_damne.tres" id="10_t8avv"]
+[ext_resource type="Resource" uid="uid://std1emvkbbnc" path="res://cards/raz_de_nuit/raz_de_nuit.tres" id="11_pyewr"]
+
+[resource]
+script = ExtResource("2_keswu")
+cards = Array[ExtResource("1_m184o")]([ExtResource("2_qm2xj"), ExtResource("3_nipon"), ExtResource("4_mtrno"), ExtResource("3_22pkb"), ExtResource("6_m6fe5"), ExtResource("3_px4dm"), ExtResource("4_jk5au"), ExtResource("9_jwxco"), ExtResource("10_t8avv"), ExtResource("11_pyewr")])

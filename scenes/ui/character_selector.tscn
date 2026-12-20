@@ -1,0 +1,148 @@
+[gd_scene load_steps=9 format=3 uid="uid://b0vaa672vhrvj"]
+
+[ext_resource type="Script" path="res://scenes/ui/character_selector.gd" id="1_kcmhj"]
+[ext_resource type="Resource" uid="uid://cy6dxxkivtpi0" path="res://scenes/run/run_startup.tres" id="2_pslay"]
+[ext_resource type="Texture2D" uid="uid://dlndj1a1w02lw" path="res://art/necromancien.png" id="2_ryaib"]
+[ext_resource type="Texture2D" uid="uid://disteh02nafxc" path="res://art/baton.png" id="3_4l5ju"]
+
+[sub_resource type="Gradient" id="Gradient_0f4sj"]
+colors = PackedColorArray(0.305615, 0.000500849, 0.425691, 1, 0.0478608, 2.50536e-05, 0.0824888, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yl2qf"]
+gradient = SubResource("Gradient_0f4sj")
+width = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_2horx"]
+line_spacing = 15.0
+font_size = 48
+shadow_size = 5
+shadow_color = Color(0.645707, 0.954774, 0.728059, 0.513726)
+
+[sub_resource type="LabelSettings" id="LabelSettings_826ko"]
+line_spacing = 15.0
+font_size = 24
+shadow_size = 5
+shadow_color = Color(0.645707, 0.954774, 0.728059, 0.513726)
+
+[node name="CharacterSelector" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kcmhj")
+run_startup = ExtResource("2_pslay")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_yl2qf")
+
+[node name="CharacterText" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -393.5
+offset_top = -135.0
+offset_right = 393.5
+offset_bottom = -33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="CharacterText"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Necromancien"
+label_settings = SubResource("LabelSettings_2horx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="CharacterText"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Elève ton armée des ombres"
+label_settings = SubResource("LabelSettings_826ko")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CharacterPortrait" type="TextureRect" parent="."]
+unique_name_in_owner = true
+modulate = Color(0.856067, 0.856067, 0.856067, 1)
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -232.0
+offset_top = -20.0
+offset_right = -82.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.74049, 1.74049)
+texture = ExtResource("2_ryaib")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -475.0
+offset_top = -112.0
+offset_right = -275.0
+offset_bottom = -62.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 16
+text = "Commencer"
+
+[node name="CharacterButtons" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 23.0
+offset_top = -60.0
+offset_right = 143.0
+offset_bottom = 60.0
+grow_vertical = 2
+scale = Vector2(0.75684, 0.75684)
+
+[node name="NecromancienButton" type="Button" parent="CharacterButtons"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+toggle_mode = true
+
+[node name="Icon" type="TextureRect" parent="CharacterButtons/NecromancienButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -45.0
+offset_right = 45.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_4l5ju")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CharacterButtons/NecromancienButton" to="." method="_on_necromancien_button_pressed"]

@@ -1,0 +1,328 @@
+[gd_scene load_steps=16 format=3 uid="uid://10hxeb5ic6pa"]
+
+[ext_resource type="Theme" uid="uid://dpi4k2b2tkxb3" path="res://main_theme.tres" id="1_ab3l0"]
+[ext_resource type="Script" path="res://scenes/ui/card_visuals.gd" id="2_pnjoa"]
+[ext_resource type="Resource" uid="uid://bv4784wtif6o5" path="res://characters/warrior/cards/necro_shadow_touch_attack.tres" id="3_hmqqy"]
+[ext_resource type="Texture2D" uid="uid://disteh02nafxc" path="res://art/baton.png" id="3_yyk75"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n8184"]
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.227451)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u75hn"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pivfp"]
+bg_color = Color(0.176471, 0.152941, 0.2, 0.470588)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.227451)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4sx8t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aq05y"]
+bg_color = Color(0.167356, 0.167356, 0.167356, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.227451)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_p83t3"]
+font_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f1kkr"]
+bg_color = Color(0.57287, 0.350255, 0.771546, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.227451)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ousao"]
+font_size = 17
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_obg80"]
+bg_color = Color(0.209503, 0.513577, 0.399292, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.227451)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_psvht"]
+font_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nthrr"]
+bg_color = Color(0.323495, 0.323495, 0.323495, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.227451)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[node name="CardVisuals" type="Control"]
+custom_minimum_size = Vector2(120, 160)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 120.0
+offset_bottom = 160.0
+size_flags_vertical = 4
+theme = ExtResource("1_ab3l0")
+script = ExtResource("2_pnjoa")
+card = ExtResource("3_hmqqy")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_n8184")
+
+[node name="BgDescription" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.494
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = -0.0400009
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u75hn")
+
+[node name="MarginContainer" type="MarginContainer" parent="BgDescription"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="TooltipLabel" type="RichTextLabel" parent="BgDescription/MarginContainer"]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4)
+theme_override_constants/line_separation = 2
+theme_override_font_sizes/normal_font_size = 9
+bbcode_enabled = true
+text = "test label
+Il doit etre un peu long histoire de 
+test bien comme il faut"
+
+[node name="BgIcon" type="Panel" parent="."]
+custom_minimum_size = Vector2(110, 60)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.089
+anchor_right = 1.0
+anchor_bottom = 0.512
+offset_top = -0.24
+offset_bottom = 0.0799942
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_pivfp")
+
+[node name="Icon" type="TextureRect" parent="BgIcon"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.036
+anchor_top = 0.042
+anchor_right = 0.953
+anchor_bottom = 0.96
+offset_left = -0.32
+offset_top = 0.144
+offset_right = -0.360001
+offset_bottom = -0.279999
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_yyk75")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="XPProgress" type="ProgressBar" parent="."]
+custom_minimum_size = Vector2(90, 18)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.125
+anchor_right = 0.875
+anchor_bottom = 0.112
+offset_left = 3.0
+offset_right = -3.00001
+offset_bottom = -6.92
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 10
+theme_override_styles/background = SubResource("StyleBoxFlat_4sx8t")
+
+[node name="BgTitle" type="Panel" parent="."]
+custom_minimum_size = Vector2(100, 15)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.083
+anchor_top = 0.106
+anchor_right = 0.917
+anchor_bottom = 0.2
+offset_left = 0.039999
+offset_top = 0.039999
+offset_right = -0.0400085
+grow_horizontal = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_aq05y")
+
+[node name="TitleLabel" type="Label" parent="BgTitle"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Shadow Touch"
+label_settings = SubResource("LabelSettings_p83t3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BgCost" type="Panel" parent="."]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.067
+anchor_top = -0.044
+anchor_right = 0.167
+anchor_bottom = 0.131
+offset_left = 0.04
+offset_top = 0.0400004
+offset_right = -0.0400009
+offset_bottom = 0.0399971
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_f1kkr")
+
+[node name="Cost" type="Label" parent="BgCost"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -6.0
+offset_top = -9.0
+offset_right = 6.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "2"
+label_settings = SubResource("LabelSettings_ousao")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BgLvl" type="Panel" parent="."]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.708
+anchor_top = -0.019
+anchor_right = 1.042
+anchor_bottom = 0.106
+offset_left = 0.0400009
+offset_top = 0.0400002
+offset_right = -0.0400085
+offset_bottom = 0.039999
+grow_horizontal = 0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_obg80")
+
+[node name="LevelLabel" type="Label" parent="BgLvl"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -5.0
+offset_right = 15.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Niv. 4"
+label_settings = SubResource("LabelSettings_psvht")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BgType" type="Panel" parent="."]
+custom_minimum_size = Vector2(75, 15)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.187
+anchor_top = 0.453
+anchor_right = 0.812
+anchor_bottom = 0.547
+offset_left = 37.56
+offset_top = 0.0199966
+offset_right = -37.44
+offset_bottom = -0.0200043
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_nthrr")
+
+[node name="TypeLabel" type="Label" parent="BgType"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Compétence"
+label_settings = SubResource("LabelSettings_p83t3")
+horizontal_alignment = 1
+vertical_alignment = 1

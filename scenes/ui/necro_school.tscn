@@ -1,0 +1,460 @@
+[gd_scene load_steps=27 format=3 uid="uid://bm17e6hh7wd56"]
+
+[ext_resource type="Texture2D" uid="uid://byepfrutx0mh6" path="res://art/map/school_room/necromancie_general.webp" id="1_bccve"]
+[ext_resource type="PackedScene" uid="uid://cmqqc0clc2jfn" path="res://scenes/player/player_rpg.tscn" id="1_io4s0"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fa132"]
+blend_mode = 1
+light_mode = 2
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_n6a1m"]
+blend_mode = 1
+light_mode = 2
+
+[sub_resource type="GDScript" id="GDScript_2n3of"]
+script/source = "extends Area2D
+
+signal room_transition_requested(target_scene: String, spawn_point: String)
+
+@export_file(\"*.tscn\") var target_scene: String  # Pour sélectionner la scène cible dans l'éditeur
+@export var target_spawn_point: String = \"SpawnPoint\"  # Nom du point de spawn dans la scène cible
+
+enum TransitionDirection { UP, DOWN, LEFT, RIGHT }
+@export var transition_direction: TransitionDirection
+
+func _ready():
+	body_entered.connect(_on_body_entered)
+
+func _on_body_entered(body: Node2D):
+	print(\"AHAHAHAHAH\")
+	if body.is_in_group(\"player_rpg\"):
+		if target_scene:
+			var direction = get_direction_vector()
+			room_transition_requested.emit(target_scene, direction, target_spawn_point)
+
+
+# Convertir l'enum en Vector2
+func get_direction_vector() -> Vector2:
+	match transition_direction:
+		TransitionDirection.UP:
+			return Vector2.UP
+		TransitionDirection.DOWN:
+			return Vector2.DOWN
+		TransitionDirection.LEFT:
+			return Vector2.LEFT
+		TransitionDirection.RIGHT:
+			return Vector2.RIGHT
+		_:
+			return Vector2.UP  # Direction par défaut
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gf5ha"]
+size = Vector2(99.4044, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_owpve"]
+size = Vector2(1017, 285)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrd8a"]
+size = Vector2(80, 294.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x3mn5"]
+size = Vector2(24, 435.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qe1o6"]
+size = Vector2(31.9999, 435.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqr05"]
+size = Vector2(38, 435.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8pfh"]
+size = Vector2(43, 435.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4nbxb"]
+size = Vector2(98, 308.813)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j26tt"]
+size = Vector2(98, 308.813)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e8h37"]
+size = Vector2(64, 170.405)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1eoav"]
+size = Vector2(48, 53.2026)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goms3"]
+size = Vector2(48, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_icmps"]
+size = Vector2(160, 66.6014)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ll6sk"]
+size = Vector2(136, 92.6504)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6iyu"]
+size = Vector2(144, 89.3007)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1e1xp"]
+size = Vector2(112, 118.325)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_imyeb"]
+size = Vector2(98, 147.163)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ws3nn"]
+size = Vector2(103, 147.163)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0yakk"]
+size = Vector2(92.0001, 47.1626)
+
+[sub_resource type="Gradient" id="Gradient_0gfda"]
+offsets = PackedFloat32Array(0, 0.702703)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1ryhm"]
+gradient = SubResource("Gradient_0gfda")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+
+[node name="NecroSchool" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -644.0
+offset_top = -492.0
+offset_right = -593.0
+offset_bottom = -413.0
+scale = Vector2(46.7794, 27.4075)
+color = Color(0, 0, 0, 1)
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
+energy = 0.68
+blend_mode = 1
+
+[node name="NecroGenMap" type="Sprite2D" parent="."]
+texture = ExtResource("1_bccve")
+centered = false
+
+[node name="SpawnPoint" type="Marker2D" parent="." groups=["spawn_points"]]
+position = Vector2(500, 968)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_fa132")
+position = Vector2(60, 549)
+emission_shape = 1
+emission_sphere_radius = 2.0
+gravity = Vector2(0, -80)
+scale_amount_min = 5.0
+scale_amount_max = 8.0
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_n6a1m")
+position = Vector2(944, 547)
+emission_shape = 1
+emission_sphere_radius = 2.0
+gravity = Vector2(0, -80)
+scale_amount_min = 5.0
+scale_amount_max = 8.0
+
+[node name="RoomPortal" type="Area2D" parent="." groups=["portals"]]
+position = Vector2(373, 1077)
+collision_layer = 0
+collision_mask = 8
+script = SubResource("GDScript_2n3of")
+target_scene = "res://scenes/ui/map/school/school_room_cour_exterieur.tscn"
+target_spawn_point = "SpawnPointNecroGen"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomPortal"]
+position = Vector2(131.25, -41)
+shape = SubResource("RectangleShape2D_gf5ha")
+
+[node name="Player" parent="." instance=ExtResource("1_io4s0")]
+light_mask = 2
+position = Vector2(504, 712)
+collision_layer = 40
+collision_mask = 48
+
+[node name="collision" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision"]
+position = Vector2(507.5, 145.5)
+shape = SubResource("RectangleShape2D_owpve")
+
+[node name="collision2" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision2"]
+position = Vector2(40, 436.75)
+shape = SubResource("RectangleShape2D_xrd8a")
+
+[node name="collision3" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision3"]
+position = Vector2(12, 801.625)
+shape = SubResource("RectangleShape2D_x3mn5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collision3"]
+position = Vector2(240, 1008)
+rotation = 1.57079
+shape = SubResource("RectangleShape2D_qe1o6")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="collision3"]
+position = Vector2(768, 1005)
+rotation = 1.57079
+shape = SubResource("RectangleShape2D_dqr05")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="collision3"]
+position = Vector2(1002.5, 808)
+rotation = 3.14159
+shape = SubResource("RectangleShape2D_h8pfh")
+
+[node name="collision4" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision4"]
+position = Vector2(975, 442.406)
+shape = SubResource("RectangleShape2D_4nbxb")
+
+[node name="collision5" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision5"]
+position = Vector2(936, 352)
+rotation = -0.524925
+shape = SubResource("RectangleShape2D_j26tt")
+
+[node name="collision6" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision6"]
+position = Vector2(504, 320)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_e8h37")
+
+[node name="collision7" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision7"]
+position = Vector2(232, 352)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_1eoav")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collision7"]
+position = Vector2(656, 296)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_goms3")
+
+[node name="collision8" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision8"]
+position = Vector2(88, 328)
+rotation = -0.901662
+shape = SubResource("RectangleShape2D_icmps")
+
+[node name="TableCollision" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(214.325, 548)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_ll6sk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(784, 550)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_s6iyu")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(785.675, 784)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_1e1xp")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(212.837, 784)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_1e1xp")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(352, 937)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_imyeb")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(656, 939.5)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_ws3nn")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(72.4187, 682)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_0yakk")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(936, 688)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_0yakk")
+
+[node name="PointLights" type="Node2D" parent="."]
+
+[node name="PointLight2D" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(505, 582)
+scale = Vector2(5.59375, 5.3125)
+color = Color(0.670588, 0.501961, 0.913725, 1)
+energy = 1.39
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D19" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(504, 169)
+scale = Vector2(4.2256, 4.01314)
+color = Color(0.670588, 0.501961, 0.913725, 1)
+energy = 1.55
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D3" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(499, 573)
+scale = Vector2(18.514, 17.8005)
+color = Color(0.670588, 0.501961, 0.913725, 1)
+energy = 0.75
+shadow_color = Color(0.388235, 0.298039, 0.529412, 0.2)
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D2" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(500, 834)
+scale = Vector2(2.17188, 1.90625)
+color = Color(0.670588, 0.501961, 0.913725, 1)
+energy = 2.01
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D4" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(231, 345)
+scale = Vector2(1.14844, 1.20313)
+color = Color(0.670588, 0.501961, 0.913725, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D5" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(215, 504)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D6" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(210, 760)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D7" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(788, 504)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D8" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(789, 758)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D9" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(933, 641)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D10" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(900, 927)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D11" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(108, 919)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D12" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(75, 642)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D13" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(54, 306)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D14" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(104, 235)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D15" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(941, 312)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D16" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(897, 239)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D17" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(655, 128)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D18" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(353, 132)
+scale = Vector2(13.0436, 12.3783)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")

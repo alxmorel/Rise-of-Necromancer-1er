@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=4 format=3 uid="uid://std1emvkbbnc"]
+
+[ext_resource type="Texture2D" uid="uid://h7ax3jdddh6s" path="res://cards/raz_de_nuit/raz_de_nuit.jpeg" id="1_pqhjy"]
+[ext_resource type="Script" path="res://cards/raz_de_nuit/raz_de_nuit.gd" id="2_8fnfw"]
+[ext_resource type="AudioStream" uid="uid://c1hvkjbnpcfbc" path="res://cards/raz_de_nuit/raz_de_nuit.wav" id="3_m1nxa"]
+
+[resource]
+script = ExtResource("2_8fnfw")
+id = "raz_de_nuit"
+title = "Raz de Nuit"
+type = 0
+rarity = 0
+target = 2
+cost = 2
+is_ephemeral = false
+level = 1
+current_xp = 0
+xp_to_next_level = 100
+times_played = 0
+icon = ExtResource("1_pqhjy")
+tooltip_text = "[center]Inflige [color=\"7DDA58\"]4[/color] dégâts et applique [color=\"ff0000\"]1[/color] vulnérabilité à TOUS les ennemis.[/center]"
+sound = ExtResource("3_m1nxa")

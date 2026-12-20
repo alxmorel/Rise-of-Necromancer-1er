@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=5 format=3 uid="uid://bv4784wtif6o5"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/necro_shadow_touch.gd" id="1_8e12k"]
+[ext_resource type="PackedScene" uid="uid://xiaawvail4cr" path="res://effects/heal_particles.tscn" id="1_mpdik"]
+[ext_resource type="Texture2D" uid="uid://lm7kwm08bsqb" path="res://art/necro_touch_attack.png" id="2_6scg0"]
+[ext_resource type="AudioStream" uid="uid://bt8ie261emepl" path="res://art/sfx/necro_shadow_touch_heal_sound.mp3" id="3_m1abp"]
+
+[resource]
+script = ExtResource("1_8e12k")
+heal_particles_scene = ExtResource("1_mpdik")
+id = "necro_shadow_touch"
+title = "Shadow Touch"
+type = 0
+rarity = 1
+target = 1
+cost = 1
+is_ephemeral = false
+level = 1
+current_xp = 0
+xp_to_next_level = 100
+times_played = 0
+icon = ExtResource("2_6scg0")
+tooltip_text = "[center]Inflige [color=\"E4080A\"]4[/color] dégâts et soigne [color=\"7DDA58\"]3[/color] dégâts infligés[/center]"
+sound = ExtResource("3_m1abp")

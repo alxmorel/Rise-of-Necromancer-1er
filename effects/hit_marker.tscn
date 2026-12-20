@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://ctyiq3jeagxlt"]
+
+[ext_resource type="Script" path="res://effects/hit_marker.gd" id="1_1i8nn"]
+
+[node name="HitMarker" type="Label"]
+offset_right = 40.0
+offset_bottom = 15.0
+theme_override_font_sizes/font_size = 24
+text = "15"
+script = ExtResource("1_1i8nn")

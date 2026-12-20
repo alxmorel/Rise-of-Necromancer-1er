@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://cuqry664coqu3"]
+
+[ext_resource type="Theme" uid="uid://dpi4k2b2tkxb3" path="res://main_theme.tres" id="1_gbd0o"]
+[ext_resource type="Script" path="res://scenes/ui/tooltip.gd" id="2_3sprl"]
+[ext_resource type="Texture2D" uid="uid://d3rohqa2guaka" path="res://art/shield.png" id="2_ygyiq"]
+
+[node name="Tooltip" type="PanelContainer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -168.5
+offset_right = 168.5
+offset_bottom = 141.0
+grow_horizontal = 2
+theme = ExtResource("1_gbd0o")
+script = ExtResource("2_3sprl")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TooltipIcon" type="TextureRect" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+texture = ExtResource("2_ygyiq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TooltipText" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/line_separation = 4
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "This is the description of the arm
+This is the description of the arm"

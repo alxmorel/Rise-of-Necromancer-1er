@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://c6xu22qo6kf10"]
+
+[ext_resource type="Shader" path="res://art/white_sprite_material_shader.gdshader" id="1_c2nge"]
+
+[resource]
+shader = ExtResource("1_c2nge")

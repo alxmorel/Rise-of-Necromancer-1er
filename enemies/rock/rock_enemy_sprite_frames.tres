@@ -1,0 +1,67 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3 uid="uid://cu0gkoddntf8p"]
+
+[ext_resource type="Texture2D" uid="uid://da01p8ndlf31j" path="res://art/rock_enemy_sprite_sheet.png" id="1_bvexg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tosx"]
+atlas = ExtResource("1_bvexg")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uam5b"]
+atlas = ExtResource("1_bvexg")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukpg5"]
+atlas = ExtResource("1_bvexg")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qlhg"]
+atlas = ExtResource("1_bvexg")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8uun"]
+atlas = ExtResource("1_bvexg")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ik8k"]
+atlas = ExtResource("1_bvexg")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jcc6"]
+atlas = ExtResource("1_bvexg")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5tva"]
+atlas = ExtResource("1_bvexg")
+region = Rect2(128, 256, 128, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4tosx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uam5b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukpg5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qlhg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8uun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ik8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jcc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5tva")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 12.0
+}]

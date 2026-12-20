@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=4 format=3 uid="uid://h5axk2d7isvx"]
+
+[ext_resource type="Texture2D" uid="uid://cpknq0ff2qm8n" path="res://cards/Pacte de Sang/pacte_sang.jpeg" id="1_ksu3k"]
+[ext_resource type="Script" path="res://cards/Pacte de Sang/pacte_sang.gd" id="2_r60ww"]
+[ext_resource type="AudioStream" uid="uid://v3qjg3ae7b8w" path="res://cards/Pacte de Sang/pacte_sang.mp3" id="3_xm1hj"]
+
+[resource]
+script = ExtResource("2_r60ww")
+id = "pacte_sang"
+title = "Pacte de Sang"
+type = 3
+rarity = 1
+target = 0
+cost = 0
+is_ephemeral = false
+level = 1
+current_xp = 0
+xp_to_next_level = 100
+times_played = 0
+icon = ExtResource("1_ksu3k")
+tooltip_text = "[center]Perdez [color=\"7DDA58\"]3[/color] PV. Gagnez [color=\"FCC100\"]2[/color] Énergies.[/center]"
+sound = ExtResource("3_xm1hj")

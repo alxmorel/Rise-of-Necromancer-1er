@@ -1,0 +1,36 @@
+[gd_scene load_steps=2 format=3 uid="uid://c12m0sewc5lwf"]
+
+[ext_resource type="Script" path="res://scenes/ui/warning_popup.gd" id="1_k4qyt"]
+
+[node name="WarningPopup" type="PopupPanel"]
+auto_translate_mode = 1
+transparent_bg = true
+size = Vector2i(439, 100)
+visible = true
+transparent = true
+script = ExtResource("1_k4qyt")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 435.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Label" type="Label" parent="MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Impossible d'ajouter plus de 10 cartes à un deck"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

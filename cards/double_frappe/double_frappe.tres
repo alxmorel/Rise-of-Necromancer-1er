@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=4 format=3 uid="uid://bpidg7q84pgwa"]
+
+[ext_resource type="Texture2D" uid="uid://ctxokgnb1xfxb" path="res://cards/double_frappe/double_frappe.jpeg" id="1_fhmjq"]
+[ext_resource type="Script" path="res://cards/double_frappe/double_frappe.gd" id="1_l1df6"]
+[ext_resource type="AudioStream" uid="uid://qt8r80pwba2s" path="res://cards/double_frappe/double_frappe.wav" id="2_e6pws"]
+
+[resource]
+script = ExtResource("1_l1df6")
+id = "double_frappe"
+title = "Double Frappe"
+type = 3
+rarity = 2
+target = 0
+cost = 1
+is_ephemeral = false
+level = 1
+current_xp = 0
+xp_to_next_level = 100
+times_played = 0
+icon = ExtResource("1_fhmjq")
+tooltip_text = "[center]A ce tour, la prochaine attaque est jouée [color=\"01B9B6\"]2[/color] fois[/center]"
+sound = ExtResource("2_e6pws")

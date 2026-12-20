@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bb172a32p58s0"
+path="res://.godot/imported/swoosh_gobelin transition.wav-68fed8896d77c3bf64bb38ad4ac13954.sample"
+
+[deps]
+
+source_file="res://art/sfx/swoosh_gobelin transition.wav"
+dest_files=["res://.godot/imported/swoosh_gobelin transition.wav-68fed8896d77c3bf64bb38ad4ac13954.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

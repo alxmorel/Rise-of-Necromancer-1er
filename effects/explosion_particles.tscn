@@ -1,0 +1,99 @@
+[gd_scene load_steps=15 format=3 uid="uid://dy84f6pvqfltr"]
+
+[ext_resource type="Script" path="res://effects/explosion_particles.gd" id="1_7aity"]
+[ext_resource type="Texture2D" uid="uid://c53gfwteq66r5" path="res://art/bone.png" id="2_qxswl"]
+[ext_resource type="Texture2D" uid="uid://vvu0rosina4y" path="res://art/smoke.png" id="3_hr1ql"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hdysq"]
+particle_flag_disable_z = true
+angular_velocity_min = -688.09
+angular_velocity_max = 115.56
+radial_velocity_min = 24.52
+radial_velocity_max = 246.91
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_hpkcm"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tsoou"]
+gradient = SubResource("Gradient_hpkcm")
+
+[sub_resource type="Curve" id="Curve_xwaqb"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_i3173"]
+curve = SubResource("Curve_xwaqb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_854aq"]
+particle_flag_disable_z = true
+particle_flag_damping_as_friction = true
+angular_velocity_min = -688.09
+angular_velocity_max = 115.56
+radial_velocity_min = 24.52
+radial_velocity_max = 246.91
+gravity = Vector3(0, 0, 0)
+damping_min = 37.875
+damping_max = 40.599
+scale_curve = SubResource("CurveTexture_i3173")
+color_ramp = SubResource("GradientTexture1D_tsoou")
+turbulence_enabled = true
+turbulence_noise_scale = 8.475
+
+[sub_resource type="Gradient" id="Gradient_8k0wi"]
+colors = PackedColorArray(1, 0.880652, 0.335587, 1, 1, 0.0593736, 0.0593736, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_78r5i"]
+gradient = SubResource("Gradient_8k0wi")
+
+[sub_resource type="Curve" id="Curve_b7w1d"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_4kecd"]
+curve = SubResource("Curve_b7w1d")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lf4ie"]
+particle_flag_disable_z = true
+direction = Vector3(1, 1, 1)
+spread = 180.0
+initial_velocity_max = 373.29
+gravity = Vector3(0, 98, 0)
+tangential_accel_min = -2.23517e-06
+tangential_accel_max = -2.23517e-06
+damping_min = 38.965
+damping_max = 38.965
+scale_min = 0.0
+scale_max = 8.0
+scale_curve = SubResource("CurveTexture_4kecd")
+color_ramp = SubResource("GradientTexture1D_78r5i")
+
+[node name="ExplosionParticles" type="Node2D"]
+script = ExtResource("1_7aity")
+
+[node name="BoneExplosion" type="GPUParticles2D" parent="."]
+texture_filter = 1
+emitting = false
+process_material = SubResource("ParticleProcessMaterial_hdysq")
+texture = ExtResource("2_qxswl")
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+
+[node name="SmokeExplosion" type="GPUParticles2D" parent="."]
+texture_filter = 1
+emitting = false
+amount = 30
+process_material = SubResource("ParticleProcessMaterial_854aq")
+texture = ExtResource("3_hr1ql")
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+
+[node name="Explosion" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_lf4ie")
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://m3ggr6putjya"]
+
+[ext_resource type="PackedScene" uid="uid://b5vp0wxw673tw" path="res://scenes/enemy/enemy.tscn" id="1_qmppt"]
+[ext_resource type="Resource" uid="uid://7887kubmy1uj" path="res://enemies/rock/rock_enemy.tres" id="2_o6af0"]
+
+[node name="Tier0Rock" type="Node2D"]
+
+[node name="Enemy" parent="." instance=ExtResource("1_qmppt")]
+position = Vector2(777, 402)
+scale = Vector2(1.571, 1.571)
+stats = ExtResource("2_o6af0")

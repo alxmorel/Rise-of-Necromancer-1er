@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dtyg8ekaqqyxh"]
+
+[ext_resource type="PackedScene" uid="uid://b5vp0wxw673tw" path="res://scenes/enemy/enemy.tscn" id="1_jis7g"]
+[ext_resource type="Resource" uid="uid://b0aivnxodq6qn" path="res://enemies/gobelin/gobelin_enemy.tres" id="2_07koh"]
+
+[node name="Tier0Gobelins2" type="Node2D"]
+
+[node name="Enemy" parent="." instance=ExtResource("1_jis7g")]
+position = Vector2(677, 408)
+scale = Vector2(1.586, 1.586)
+stats = ExtResource("2_07koh")
+
+[node name="Enemy2" parent="." instance=ExtResource("1_jis7g")]
+position = Vector2(856, 400)
+scale = Vector2(1.586, 1.586)
+stats = ExtResource("2_07koh")

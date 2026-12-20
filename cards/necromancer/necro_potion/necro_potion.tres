@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=5 format=3 uid="uid://dtqx7d13pbyj6"]
+
+[ext_resource type="PackedScene" uid="uid://xiaawvail4cr" path="res://effects/heal_particles.tscn" id="1_07l6h"]
+[ext_resource type="Texture2D" uid="uid://ddwl4nneyyhoc" path="res://cards/necromancer/necro_potion/necro_potion.png" id="2_0daxv"]
+[ext_resource type="Script" path="res://cards/necromancer/necro_potion/necro_potion.gd" id="2_m5w04"]
+[ext_resource type="AudioStream" uid="uid://bcoafub83vn65" path="res://cards/necromancer/necro_potion/health-pickup-6860.mp3" id="4_2hj8n"]
+
+[resource]
+script = ExtResource("2_m5w04")
+heal_particles_scene = ExtResource("1_07l6h")
+id = "necro_potion"
+title = "Élixir nécro"
+type = 1
+rarity = 0
+target = 0
+cost = 2
+is_ephemeral = false
+level = 1
+current_xp = 0
+xp_to_next_level = 100
+times_played = 0
+icon = ExtResource("2_0daxv")
+tooltip_text = "[center]Soigne [color=\"7DDA58\"]7[/color] dégâts infligés[/center]"
+sound = ExtResource("4_2hj8n")

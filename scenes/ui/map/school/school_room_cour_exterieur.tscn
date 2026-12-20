@@ -1,0 +1,581 @@
+[gd_scene load_steps=41 format=3 uid="uid://cghguvg6iuo70"]
+
+[ext_resource type="Texture2D" uid="uid://dtoj8vxe8msqq" path="res://art/map/school_room/cour_exterieure.jpg" id="1_33286"]
+[ext_resource type="Script" path="res://scenes/ui/map/school/school_room_cour_exterieur.gd" id="1_eilfo"]
+[ext_resource type="AudioStream" uid="uid://qbdh0cyyna0r" path="res://art/sfx/exterieur_music.mp3" id="2_gtl1e"]
+[ext_resource type="PackedScene" uid="uid://cmqqc0clc2jfn" path="res://scenes/player/player_rpg.tscn" id="3_fw8ph"]
+[ext_resource type="Script" path="res://custom_resources/battle_stats.gd" id="4_hdrhc"]
+[ext_resource type="Script" path="res://scenes/ui/map/school/hostile_zone.gd" id="4_ntnn3"]
+[ext_resource type="Resource" uid="uid://d2hlf3x02wf5k" path="res://battles/tier_0_gobelins2.tres" id="5_lx070"]
+[ext_resource type="Texture2D" uid="uid://b7dhkvo2gwiab" path="res://nuage.png" id="6_fr8n0"]
+[ext_resource type="Resource" uid="uid://bwfpe6h1gathb" path="res://battles/tier_0_rock.tres" id="6_wd7jh"]
+[ext_resource type="Resource" uid="uid://up25r6gqdc28" path="res://battles/tier_1_gobelin2_rock1.tres" id="7_smbyt"]
+[ext_resource type="Resource" uid="uid://k0qphxu6h7uo" path="res://battles/tier_2_gobelins3_rock2.tres" id="8_l3vq4"]
+[ext_resource type="Script" path="res://scenes/ui/map/school/grass_zone.gd" id="11_y60j2"]
+
+[sub_resource type="Gradient" id="Gradient_0gfda"]
+offsets = PackedFloat32Array(0, 0.702703)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1ryhm"]
+gradient = SubResource("Gradient_0gfda")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="GDScript" id="GDScript_2n3of"]
+script/source = "extends Area2D
+
+signal room_transition_requested(target_scene: String, spawn_point: String)
+
+@export_file(\"*.tscn\") var target_scene: String  # Pour sélectionner la scène cible dans l'éditeur
+@export var target_spawn_point: String = \"SpawnPoint\"  # Nom du point de spawn dans la scène cible
+
+enum TransitionDirection { UP, DOWN, LEFT, RIGHT }
+@export var transition_direction: TransitionDirection
+
+func _ready():
+	body_entered.connect(_on_body_entered)
+
+func _on_body_entered(body: Node2D):
+	print(\"AHAHAHAHAH\")
+	if body.is_in_group(\"player_rpg\"):
+		if target_scene:
+			var direction = get_direction_vector()
+			room_transition_requested.emit(target_scene, direction, target_spawn_point)
+
+
+# Convertir l'enum en Vector2
+func get_direction_vector() -> Vector2:
+	match transition_direction:
+		TransitionDirection.UP:
+			return Vector2.UP
+		TransitionDirection.DOWN:
+			return Vector2.DOWN
+		TransitionDirection.LEFT:
+			return Vector2.LEFT
+		TransitionDirection.RIGHT:
+			return Vector2.RIGHT
+		_:
+			return Vector2.UP  # Direction par défaut
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gf5ha"]
+size = Vector2(99.4044, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sg65y"]
+size = Vector2(206.509, 12.559)
+
+[sub_resource type="Curve" id="Curve_amg1d"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_m6gbn"]
+curve = SubResource("Curve_amg1d")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mnuge"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.75
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+angular_velocity_min = -1.60933e-05
+angular_velocity_max = -1.60933e-05
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 9.49949e-08
+radial_velocity_min = -2.23517e-05
+radial_velocity_max = -2.23517e-05
+gravity = Vector3(0, 0, 0)
+damping_min = 34.74
+damping_max = 42.432
+scale_max = 2.0
+turbulence_noise_strength = 16.73
+turbulence_influence_over_life = SubResource("CurveTexture_m6gbn")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iq4sr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_owpve"]
+size = Vector2(899.798, 71.7111)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x3mn5"]
+size = Vector2(63.5468, 380.833)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_semwk"]
+size = Vector2(63.5468, 270.806)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qe1o6"]
+size = Vector2(29.3145, 307.119)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqr05"]
+size = Vector2(25.2968, 307.137)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8pfh"]
+size = Vector2(69.8121, 372.743)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b3ixu"]
+size = Vector2(71.4369, 287.226)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_73tqr"]
+size = Vector2(21.8307, 70.8581)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4cfwt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lrewl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p2808"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_86jv4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wkd0c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0ff51"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vjyob"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0yakk"]
+size = Vector2(29.6059, 64.0943)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1eoav"]
+size = Vector2(49.9998, 77.2829)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m4nvr"]
+size = Vector2(83.546, 430.701)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65atk"]
+size = Vector2(78.0735, 436.907)
+
+[node name="SchoolCourExterieur" type="Node2D"]
+rotation = 0.00122993
+script = ExtResource("1_eilfo")
+background_music = ExtResource("2_gtl1e")
+
+[node name="PointLights" type="Node2D" parent="."]
+scale = Vector2(2.16054, 2.16054)
+
+[node name="PointLight2D19" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(539, 162)
+scale = Vector2(4.2256, 4.01314)
+color = Color(0.670588, 0.501961, 0.913725, 1)
+energy = 1.55
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D3" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(499, 573)
+scale = Vector2(18.514, 17.8005)
+color = Color(0.670588, 0.501961, 0.913725, 1)
+energy = 0.75
+shadow_color = Color(0.388235, 0.298039, 0.529412, 0.2)
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D5" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(182, 419)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D6" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(345, 185)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D16" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(704, 186)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D7" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(640, 630)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D8" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(407, 628)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D9" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(888, 627)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D10" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(975, 864)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D11" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(92, 864)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D12" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(184, 626)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D13" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(412, 429)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D14" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(639, 433)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D15" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(886, 431)
+scale = Vector2(3.83984, 3.74219)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D18" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(89, 203)
+scale = Vector2(13.0436, 12.3783)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="PointLight2D20" type="PointLight2D" parent="PointLights"]
+light_mask = 2
+position = Vector2(976, 206)
+scale = Vector2(13.0436, 12.3783)
+color = Color(0.753776, 0.562156, 0.298096, 1)
+energy = 1.13
+texture = SubResource("GradientTexture2D_1ryhm")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -644.0
+offset_top = -492.0
+offset_right = -593.0
+offset_bottom = -413.0
+scale = Vector2(67.744, 39.6904)
+color = Color(0, 0, 0, 1)
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
+energy = 0.68
+blend_mode = 1
+
+[node name="NecroGenMap" type="Sprite2D" parent="."]
+scale = Vector2(1.91543, 1.91543)
+texture = ExtResource("1_33286")
+centered = false
+
+[node name="SpawnPointNecroGen" type="Marker2D" parent="." groups=["spawn_points"]]
+position = Vector2(1013.32, 1884.76)
+
+[node name="SpawnPointAlchimie" type="Marker2D" parent="." groups=["spawn_points"]]
+position = Vector2(1016.46, 374.75)
+
+[node name="SpawnPointShop" type="Marker2D" parent="." groups=["spawn_points"]]
+position = Vector2(221.304, 1059.73)
+
+[node name="NecroGenPortal" type="Area2D" parent="." groups=["portals"]]
+position = Vector2(665.333, 1896.18)
+scale = Vector2(1.7, 1)
+collision_layer = 0
+collision_mask = 8
+script = SubResource("GDScript_2n3of")
+target_scene = "res://scenes/ui/necro_school.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NecroGenPortal"]
+position = Vector2(205.04, 50.5)
+shape = SubResource("RectangleShape2D_gf5ha")
+
+[node name="AlchimiePortal" type="Area2D" parent="." groups=["portals"]]
+position = Vector2(667.302, 245.179)
+scale = Vector2(1.7, 1)
+collision_layer = 0
+collision_mask = 8
+script = SubResource("GDScript_2n3of")
+target_scene = "res://scenes/ui/map/school/school_room_alchimie.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AlchimiePortal"]
+position = Vector2(204.449, 50.4999)
+scale = Vector2(0.999999, 1)
+shape = SubResource("RectangleShape2D_gf5ha")
+
+[node name="ShopPortal" type="Area2D" parent="." groups=["portals"]]
+position = Vector2(-140.758, 1010.17)
+scale = Vector2(1.7, 1)
+collision_layer = 0
+collision_mask = 8
+script = SubResource("GDScript_2n3of")
+target_scene = "res://scenes/ui/map/school/shop.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShopPortal"]
+position = Vector2(174.741, 48.6348)
+rotation = 1.57079
+scale = Vector2(0.999999, 1)
+shape = SubResource("RectangleShape2D_sg65y")
+
+[node name="GrassZone" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(610.858, 697.249)
+scale = Vector2(1.37991, 1.0284)
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(0, 0, 200, 0, 200, 100, 0, 100)
+script = ExtResource("11_y60j2")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+modulate = Color(0.352941, 0.219608, 0.4, 0.376471)
+top_level = true
+light_mask = 3
+position = Vector2(1511.79, 639.141)
+scale = Vector2(3.67055, 3.67055)
+emitting = false
+amount = 35
+process_material = SubResource("ParticleProcessMaterial_mnuge")
+texture = ExtResource("6_fr8n0")
+lifetime = 999999.0
+one_shot = true
+preprocess = 3.0
+explosiveness = 1.0
+
+[node name="Player" parent="." instance=ExtResource("3_fw8ph")]
+light_mask = 2
+position = Vector2(1017.18, 1770.75)
+collision_layer = 40
+collision_mask = 48
+
+[node name="HostileZone" type="Area2D" parent="."]
+collision_mask = 9
+script = ExtResource("4_ntnn3")
+battle_scene = "res://scenes/battle/battle.tscn"
+battle_stats = Array[ExtResource("4_hdrhc")]([ExtResource("5_lx070"), ExtResource("6_wd7jh"), ExtResource("7_smbyt"), ExtResource("8_l3vq4")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HostileZone"]
+position = Vector2(1511.74, 604.141)
+scale = Vector2(38.0522, 41.9297)
+shape = SubResource("CircleShape2D_iq4sr")
+
+[node name="GeneralCollision" type="StaticBody2D" parent="."]
+scale = Vector2(2.07737, 2.07737)
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GeneralCollision"]
+position = Vector2(491.783, 63.2005)
+shape = SubResource("RectangleShape2D_owpve")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="GeneralCollision"]
+position = Vector2(72.66, 755.183)
+shape = SubResource("RectangleShape2D_x3mn5")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="GeneralCollision"]
+position = Vector2(75.0736, 318.926)
+shape = SubResource("RectangleShape2D_semwk")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="GeneralCollision"]
+position = Vector2(258.195, 927.993)
+rotation = 1.57079
+shape = SubResource("RectangleShape2D_qe1o6")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="GeneralCollision"]
+position = Vector2(715.986, 931.388)
+rotation = 1.57079
+shape = SubResource("RectangleShape2D_dqr05")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="GeneralCollision"]
+position = Vector2(906.62, 746.066)
+rotation = 3.14159
+shape = SubResource("RectangleShape2D_h8pfh")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="GeneralCollision"]
+position = Vector2(908.171, 315.951)
+rotation = 3.14159
+shape = SubResource("RectangleShape2D_b3ixu")
+
+[node name="TableCollision" type="StaticBody2D" parent="."]
+scale = Vector2(1.92015, 1.92015)
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(695.675, 762.085)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_73tqr")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(528.782, 567.015)
+rotation = -1.57079
+scale = Vector2(6.03515, 6.03515)
+shape = SubResource("CircleShape2D_4cfwt")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(425.978, 821.289)
+rotation = -1.57079
+scale = Vector2(1.94108, 1.94108)
+shape = SubResource("CircleShape2D_lrewl")
+
+[node name="CollisionShape2D18" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(438.633, 948.347)
+rotation = -1.57079
+scale = Vector2(3.51864, 3.51864)
+shape = SubResource("CircleShape2D_p2808")
+
+[node name="CollisionShape2D19" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(615.707, 951.254)
+rotation = -1.57079
+scale = Vector2(3.51864, 3.51864)
+shape = SubResource("CircleShape2D_p2808")
+
+[node name="CollisionShape2D23" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(228.02, 352.817)
+rotation = -1.57079
+scale = Vector2(4.59329, 4.59329)
+shape = SubResource("CircleShape2D_86jv4")
+
+[node name="CollisionShape2D24" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(827.473, 368.745)
+rotation = -1.57079
+scale = Vector2(4.22279, 4.22279)
+shape = SubResource("CircleShape2D_86jv4")
+
+[node name="CollisionShape2D25" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(695.628, 300.163)
+rotation = -1.57079
+scale = Vector2(3.66461, 3.66461)
+shape = SubResource("CircleShape2D_wkd0c")
+
+[node name="CollisionShape2D20" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(661.474, 900.681)
+rotation = -1.57079
+scale = Vector2(2.80429, 2.80429)
+shape = SubResource("CircleShape2D_0ff51")
+
+[node name="CollisionShape2D21" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(361.495, 898.966)
+rotation = -1.57079
+scale = Vector2(2.80429, 2.80429)
+shape = SubResource("CircleShape2D_0ff51")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(350.786, 660.456)
+rotation = -1.57079
+scale = Vector2(1.45767, 1.45767)
+shape = SubResource("CircleShape2D_lrewl")
+
+[node name="CollisionShape2D22" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(349.9, 787.01)
+rotation = -1.57079
+scale = Vector2(1.11444, 1.11444)
+shape = SubResource("CircleShape2D_vjyob")
+
+[node name="CollisionShape2D15" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(271.643, 674.615)
+rotation = -1.57079
+scale = Vector2(1.45767, 1.45767)
+shape = SubResource("CircleShape2D_lrewl")
+
+[node name="CollisionShape2D16" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(847.743, 758.275)
+rotation = -1.57079
+scale = Vector2(1.45767, 1.45767)
+shape = SubResource("CircleShape2D_lrewl")
+
+[node name="CollisionShape2D17" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(803.439, 728.123)
+rotation = -1.57079
+scale = Vector2(1.45767, 1.45767)
+shape = SubResource("CircleShape2D_lrewl")
+
+[node name="CollisionShape2D31" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(627.02, 834.061)
+rotation = -1.57079
+scale = Vector2(1.45767, 1.45767)
+shape = SubResource("CircleShape2D_lrewl")
+
+[node name="CollisionShape2D32" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(717.702, 886.029)
+rotation = -1.57079
+scale = Vector2(1.45767, 1.45767)
+shape = SubResource("CircleShape2D_lrewl")
+
+[node name="CollisionShape2D26" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(625.915, 359.099)
+rotation = -1.57079
+scale = Vector2(1.45767, 1.45767)
+shape = SubResource("CircleShape2D_lrewl")
+
+[node name="CollisionShape2D27" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(289.068, 445.444)
+rotation = -1.57079
+scale = Vector2(1.45767, 1.45767)
+shape = SubResource("CircleShape2D_lrewl")
+
+[node name="CollisionShape2D28" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(171.137, 257.582)
+rotation = -1.57079
+scale = Vector2(1.45767, 1.45767)
+shape = SubResource("CircleShape2D_lrewl")
+
+[node name="CollisionShape2D29" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(428.987, 304.137)
+rotation = -1.57079
+scale = Vector2(1.45767, 1.45767)
+shape = SubResource("CircleShape2D_lrewl")
+
+[node name="CollisionShape2D30" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(751.515, 430.814)
+rotation = -1.57079
+scale = Vector2(1.45767, 1.45767)
+shape = SubResource("CircleShape2D_lrewl")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(238.38, 729.86)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_0yakk")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(358.156, 315.258)
+shape = SubResource("RectangleShape2D_1eoav")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(261.353, 153.898)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_m4nvr")
+
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="TableCollision"]
+position = Vector2(797.23, 149.236)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_65atk")

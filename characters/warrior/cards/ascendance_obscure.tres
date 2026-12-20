@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=4 format=3 uid="uid://b0hokv7gp0obu"]
+
+[ext_resource type="Texture2D" uid="uid://hgxl3n3dbnba" path="res://art/Ascendance Obscure.png" id="1_qd7yd"]
+[ext_resource type="Script" path="res://characters/warrior/cards/ascendance_obscure.gd" id="2_ow4er"]
+[ext_resource type="AudioStream" uid="uid://b5x1b8dditrn0" path="res://art/sfx/Ascendance_obscure.wav" id="3_5i4fb"]
+
+[resource]
+script = ExtResource("2_ow4er")
+id = "ascendance_obscure"
+title = "Essence Obscure"
+type = 2
+rarity = 2
+target = 0
+cost = 5
+is_ephemeral = false
+level = 1
+current_xp = 0
+xp_to_next_level = 100
+times_played = 0
+icon = ExtResource("1_qd7yd")
+tooltip_text = "[center]Canalise des forces sombres, [color=\"E4080A\"]doublant les dégâts[/color]  à chaque tour.[/center]"
+sound = ExtResource("3_5i4fb")

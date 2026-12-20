@@ -1,0 +1,109 @@
+[gd_scene load_steps=8 format=3 uid="uid://1qib5irl5xsu"]
+
+[ext_resource type="Script" path="res://scenes/run/run.gd" id="1_67a26"]
+[ext_resource type="Resource" uid="uid://cy6dxxkivtpi0" path="res://scenes/run/run_startup.tres" id="2_pv6te"]
+[ext_resource type="PackedScene" uid="uid://dk1rwypkrucdd" path="res://scenes/ui/gold_ui.tscn" id="4_j0vbj"]
+[ext_resource type="PackedScene" uid="uid://bcushbm0b83of" path="res://scenes/ui/card_pile_opener.tscn" id="4_tja1t"]
+[ext_resource type="Texture2D" uid="uid://1qyxbegdq8iu" path="res://art/deck_pile_no_bg.png" id="5_4mn7t"]
+[ext_resource type="PackedScene" uid="uid://d052vv2himbqh" path="res://scenes/ui/card_pile_view.tscn" id="6_71whq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_y0b3f"]
+font_size = 20
+
+[node name="Run" type="Node" groups=["run"]]
+script = ExtResource("1_67a26")
+run_startup = ExtResource("2_pv6te")
+
+[node name="CurrentView" type="Node" parent="."]
+
+[node name="DebugButtons" type="VBoxContainer" parent="."]
+visible = false
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_right = 204.0
+grow_vertical = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="MapButton" type="Button" parent="DebugButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Map"
+
+[node name="BattleButton" type="Button" parent="DebugButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Battle"
+
+[node name="ShopButton" type="Button" parent="DebugButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Shop"
+
+[node name="RewardsButton" type="Button" parent="DebugButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rewards"
+
+[node name="TopBar" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="Background" type="ColorRect" parent="TopBar"]
+custom_minimum_size = Vector2(0, 60)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 0)
+
+[node name="BarItems" type="HBoxContainer" parent="TopBar"]
+custom_minimum_size = Vector2(0, 60)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="PlaceHolderLeft" type="Control" parent="TopBar/BarItems"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="GoldUI" parent="TopBar/BarItems" instance=ExtResource("4_j0vbj")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PlaceholderCenter" type="Control" parent="TopBar/BarItems"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DeckButton" parent="TopBar/BarItems" node_paths=PackedStringArray("counter") instance=ExtResource("4_tja1t")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture_normal = ExtResource("5_4mn7t")
+counter = NodePath("Counter")
+
+[node name="Counter" type="Label" parent="TopBar/BarItems/DeckButton"]
+layout_mode = 0
+offset_left = -25.0
+offset_top = 32.0
+offset_right = 9.0
+offset_bottom = 57.0
+text = "99"
+label_settings = SubResource("LabelSettings_y0b3f")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlaceHolderRight" type="Control" parent="TopBar/BarItems"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="DeckView" parent="TopBar" instance=ExtResource("6_71whq")]
+unique_name_in_owner = true
+visible = false

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=4 format=3 uid="uid://p4orq13o1amm"]
+
+[ext_resource type="Texture2D" uid="uid://disteh02nafxc" path="res://art/baton.png" id="1_1yok7"]
+[ext_resource type="Script" path="res://characters/warrior/cards/warrior_axe_attack.gd" id="2_msd7e"]
+[ext_resource type="AudioStream" uid="uid://pcdjvhr6dfbe" path="res://art/sfx/magic-spell-6005.mp3" id="3_gr3vj"]
+
+[resource]
+script = ExtResource("2_msd7e")
+id = "warrior_axe_attack"
+title = "Toucher Maudit"
+type = 0
+rarity = 0
+target = 1
+cost = 1
+is_ephemeral = false
+level = 1
+current_xp = 0
+xp_to_next_level = 100
+times_played = 0
+icon = ExtResource("1_1yok7")
+tooltip_text = "[center]Inflige [color=\"ff0000\"]6[/color] points de dégat.[/center]"
+sound = ExtResource("3_gr3vj")

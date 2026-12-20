@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://bpmf4xtr1y70u"]
+
+[ext_resource type="Texture2D" uid="uid://507oippx27tm" path="res://art/perso.png" id="1_shyjd"]
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_w60la"]
+[ext_resource type="Resource" uid="uid://dmuv8gqpt4fhq" path="res://characters/warrior/warrior.tres" id="2_qkhnp"]
+[ext_resource type="PackedScene" uid="uid://dopqmyvchydjm" path="res://scenes/ui/stats_ui.tscn" id="2_x8f23"]
+[ext_resource type="SpriteFrames" uid="uid://bkhioj6ggdly6" path="res://characters/warrior/warrior_sprite_frames.tres" id="3_darmk"]
+
+[node name="Player" type="Node2D" groups=["player"]]
+script = ExtResource("1_w60la")
+stats = ExtResource("2_qkhnp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.705233, 0.705233)
+sprite_frames = ExtResource("3_darmk")
+animation = &"block"
+frame = 6
+frame_progress = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0.646029, 0.646029, 0.646029, 1)
+texture = ExtResource("1_shyjd")
+
+[node name="StatsUI" parent="." instance=ExtResource("2_x8f23")]
+offset_left = -59.0
+offset_top = 40.0
+offset_right = 61.0
+offset_bottom = 112.0
+
+[node name="HitMarkerContainer" type="Node2D" parent="."]
+position = Vector2(10, -29)

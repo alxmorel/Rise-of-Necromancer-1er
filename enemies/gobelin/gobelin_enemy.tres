@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=5 format=3 uid="uid://b0aivnxodq6qn"]
+
+[ext_resource type="PackedScene" uid="uid://drlqfbbxpvabl" path="res://enemies/gobelin/gobelin_enemy_ai.tscn" id="1_bk7v1"]
+[ext_resource type="Script" path="res://custom_resources/enemy_stats.gd" id="1_lec0p"]
+[ext_resource type="Texture2D" uid="uid://0uypexan6xrd" path="res://art/gobelin_enemy.png" id="1_tkqcf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_trvon"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tkqcf")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("1_lec0p")
+ai = ExtResource("1_bk7v1")
+max_health = 8
+art = ExtResource("1_tkqcf")
+animated_art = SubResource("SpriteFrames_trvon")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=4 format=3 uid="uid://bvrodox72n32n"]
+
+[ext_resource type="Script" path="res://cards/necromancer/reorganize_potion/reorganize_potion.gd" id="1_5pufn"]
+[ext_resource type="Texture2D" uid="uid://b71cpyecfqs17" path="res://cards/necromancer/reorganize_potion/reorganize_potion.jpeg" id="2_f7oeg"]
+[ext_resource type="AudioStream" uid="uid://6ythy7o3re3u" path="res://cards/necromancer/reorganize_potion/reorganize.wav" id="4_7ld47"]
+
+[resource]
+script = ExtResource("1_5pufn")
+id = "reorganize_potion"
+title = "Rituel"
+type = 2
+rarity = 1
+target = 0
+cost = 2
+is_ephemeral = false
+level = 1
+current_xp = 0
+xp_to_next_level = 100
+times_played = 0
+icon = ExtResource("2_f7oeg")
+tooltip_text = "[center]Mélange votre main dans le deck et pioche le même nombre de cartes.[/center]"
+sound = ExtResource("4_7ld47")

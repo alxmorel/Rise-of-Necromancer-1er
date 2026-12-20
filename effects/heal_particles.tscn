@@ -1,0 +1,58 @@
+[gd_scene load_steps=9 format=3 uid="uid://xiaawvail4cr"]
+
+[ext_resource type="Script" path="res://effects/heal_particles.gd" id="1_xobdo"]
+
+[sub_resource type="Gradient" id="Gradient_hpkcm"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tsoou"]
+gradient = SubResource("Gradient_hpkcm")
+
+[sub_resource type="Curve" id="Curve_xwaqb"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_i3173"]
+curve = SubResource("Curve_xwaqb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_854aq"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 40, 1)
+emission_shape = 1
+emission_sphere_radius = 3.29
+spread = 180.0
+initial_velocity_min = 250.0
+initial_velocity_max = 547.79
+angular_velocity_min = -1.60933e-05
+angular_velocity_max = -1.60933e-05
+radial_velocity_min = -2.23517e-05
+radial_velocity_max = -2.23517e-05
+gravity = Vector3(0, -1300, 0)
+damping_min = 37.875
+damping_max = 40.599
+scale_min = 2.0
+scale_max = 4.0
+scale_curve = SubResource("CurveTexture_i3173")
+color_ramp = SubResource("GradientTexture1D_tsoou")
+turbulence_enabled = true
+turbulence_noise_scale = 8.475
+sub_emitter_mode = 1
+sub_emitter_frequency = 4.0
+
+[sub_resource type="Gradient" id="Gradient_67o20"]
+colors = PackedColorArray(0.282975, 1, 0.552731, 1, 1, 0.991586, 0.894591, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_oujyp"]
+gradient = SubResource("Gradient_67o20")
+width = 5
+
+[node name="HealParticles" type="Node2D"]
+script = ExtResource("1_xobdo")
+
+[node name="HealParticles" type="GPUParticles2D" parent="."]
+texture_filter = 1
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_854aq")
+texture = SubResource("GradientTexture1D_oujyp")
+lifetime = 1.5
+explosiveness = 0.5

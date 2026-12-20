@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=4 format=3 uid="uid://bkdik8ma0ymav"]
+
+[ext_resource type="Script" path="res://cards/marteau_damne/marteau_damne.gd" id="1_0mr8a"]
+[ext_resource type="Texture2D" uid="uid://b2g28x5tg3fn4" path="res://cards/marteau_damne/marteau_damne.jpeg" id="1_sx5x6"]
+[ext_resource type="AudioStream" uid="uid://nq4488ydom2s" path="res://cards/marteau_damne/marteau_damne.wav" id="3_5x4ox"]
+
+[resource]
+script = ExtResource("1_0mr8a")
+id = "marteau_damne"
+title = "Marteau Damné"
+type = 0
+rarity = 1
+target = 1
+cost = 2
+is_ephemeral = true
+level = 1
+current_xp = 0
+xp_to_next_level = 100
+times_played = 0
+icon = ExtResource("1_sx5x6")
+tooltip_text = "[center]Éphémère. Inflige [color=\"7DDA58\"]20[/color] points de dégâts.[/center]"
+sound = ExtResource("3_5x4ox")

@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3 uid="uid://b5vp0wxw673tw"]
+
+[ext_resource type="Texture2D" uid="uid://hcch0p5330j8" path="res://art/dark_creature_1.png" id="1_exmdl"]
+[ext_resource type="Script" path="res://scenes/enemy/enemy.gd" id="1_u250b"]
+[ext_resource type="Texture2D" uid="uid://ii3x2cvua0nb" path="res://art/arrow-1.png.png" id="2_5u2dn"]
+[ext_resource type="SpriteFrames" uid="uid://cu0gkoddntf8p" path="res://enemies/rock/rock_enemy_sprite_frames.tres" id="2_y3vp5"]
+[ext_resource type="PackedScene" uid="uid://dopqmyvchydjm" path="res://scenes/ui/stats_ui.tscn" id="3_vdcgp"]
+[ext_resource type="PackedScene" uid="uid://bmga02h4teoji" path="res://scenes/ui/intent_ui.tscn" id="5_e7r60"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yy8vs"]
+size = Vector2(84, 76.25)
+
+[node name="Enemy" type="Area2D" groups=["enemies"]]
+collision_layer = 4
+script = ExtResource("1_u250b")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+self_modulate = Color(0.830335, 0.830335, 0.830335, 1)
+position = Vector2(-1, -20)
+scale = Vector2(0.65625, 0.65625)
+sprite_frames = ExtResource("2_y3vp5")
+animation = &"idle"
+frame_progress = 0.305722
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0.791999, 0.791999, 0.791999, 1)
+texture = ExtResource("1_exmdl")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -19.125)
+shape = SubResource("RectangleShape2D_yy8vs")
+
+[node name="Arrow" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(76, 0)
+texture = ExtResource("2_5u2dn")
+
+[node name="StatsUI" parent="." instance=ExtResource("3_vdcgp")]
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -19.0
+offset_right = 56.0
+offset_bottom = 53.0
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="IntentUI" parent="." instance=ExtResource("5_e7r60")]
+offset_left = -31.0
+offset_top = -86.0
+offset_right = 24.0
+offset_bottom = -56.0
+
+[node name="HitMarkerContainer" type="Node2D" parent="."]
+position = Vector2(-19, -33)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

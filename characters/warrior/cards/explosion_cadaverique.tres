@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=5 format=3 uid="uid://byj2ksokpyv71"]
+
+[ext_resource type="Texture2D" uid="uid://dj7toek0g7qa" path="res://art/explosion_cadaverique.png" id="1_438ty"]
+[ext_resource type="PackedScene" uid="uid://dy84f6pvqfltr" path="res://effects/explosion_particles.tscn" id="1_bgbk4"]
+[ext_resource type="Script" path="res://characters/warrior/cards/explosion_cadaverique.gd" id="2_gs53x"]
+[ext_resource type="AudioStream" uid="uid://bfjrm3c5m0kdl" path="res://art/sfx/explosion_necrotique.wav" id="3_08l8k"]
+
+[resource]
+script = ExtResource("2_gs53x")
+explosion_effect_scene = ExtResource("1_bgbk4")
+id = "explosion_cadaverique"
+title = "Explosio Morte"
+type = 0
+rarity = 2
+target = 2
+cost = 3
+is_ephemeral = false
+level = 1
+current_xp = 0
+xp_to_next_level = 100
+times_played = 0
+icon = ExtResource("1_438ty")
+tooltip_text = "[center]Fait exploser un cadavre sur le champ de bataille, projetant des fragments sur les ennemis alentours leur infligeant [color=\"E4080A\"]5[/color] dégâts."
+sound = ExtResource("3_08l8k")

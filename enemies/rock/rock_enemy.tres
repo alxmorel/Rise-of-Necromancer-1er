@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://7887kubmy1uj"]
+
+[ext_resource type="PackedScene" uid="uid://c78hgvnr4srju" path="res://enemies/spider/spider_enemy_ai.tscn" id="1_cpc6x"]
+[ext_resource type="SpriteFrames" uid="uid://cu0gkoddntf8p" path="res://enemies/rock/rock_enemy_sprite_frames.tres" id="2_0o3gh"]
+[ext_resource type="Script" path="res://custom_resources/enemy_stats.gd" id="3_yrjsi"]
+
+[resource]
+script = ExtResource("3_yrjsi")
+ai = ExtResource("1_cpc6x")
+max_health = 10
+animated_art = ExtResource("2_0o3gh")

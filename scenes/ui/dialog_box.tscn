@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://b1batoc8kr2b5"]
+
+[ext_resource type="Script" path="res://scenes/ui/dialogue_box.gd" id="1_vd7yk"]
+[ext_resource type="PackedScene" uid="uid://hwi6faj1n33a" path="res://scenes/ui/dialogue_options.tscn" id="2_f1fgf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bx77w"]
+font_size = 15
+
+[node name="DialogBox" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_vd7yk")
+
+[node name="Panel" type="Panel" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -709.0
+offset_bottom = -475.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Label" type="Label" parent="Panel/MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Dialogue text here"
+label_settings = SubResource("LabelSettings_bx77w")
+autowrap_mode = 3
+
+[node name="DialogueOptions" parent="." instance=ExtResource("2_f1fgf")]
+unique_name_in_owner = true
+visible = false

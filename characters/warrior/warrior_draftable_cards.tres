@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardPile" load_steps=16 format=3 uid="uid://bkgfygw0o20yi"]
+
+[ext_resource type="Script" path="res://custom_resources/card.gd" id="1_360vx"]
+[ext_resource type="Resource" uid="uid://p4orq13o1amm" path="res://characters/warrior/cards/warrior_axe_attack.tres" id="2_qc502"]
+[ext_resource type="Script" path="res://custom_resources/card_pile.gd" id="2_qxeq3"]
+[ext_resource type="Resource" uid="uid://bjtb1aur5tpsj" path="res://characters/warrior/cards/warrior_block.tres" id="3_f58su"]
+[ext_resource type="Resource" uid="uid://bv4784wtif6o5" path="res://characters/warrior/cards/necro_shadow_touch_attack.tres" id="4_8oeos"]
+[ext_resource type="Resource" uid="uid://byj2ksokpyv71" path="res://characters/warrior/cards/explosion_cadaverique.tres" id="5_p8r4n"]
+[ext_resource type="Resource" uid="uid://b0hokv7gp0obu" path="res://characters/warrior/cards/ascendance_obscure.tres" id="6_wc2mb"]
+[ext_resource type="Resource" uid="uid://dtqx7d13pbyj6" path="res://cards/necromancer/necro_potion/necro_potion.tres" id="7_nkqvi"]
+[ext_resource type="Resource" uid="uid://bvrodox72n32n" path="res://cards/necromancer/reorganize_potion/reorganize_potion.tres" id="8_118at"]
+[ext_resource type="Resource" uid="uid://burpud7s43njm" path="res://cards/necromancer/coup_massu/coup_massu.tres" id="9_8gnqh"]
+[ext_resource type="Resource" uid="uid://bpidg7q84pgwa" path="res://cards/double_frappe/double_frappe.tres" id="10_ikbgg"]
+[ext_resource type="Resource" uid="uid://h5axk2d7isvx" path="res://cards/Pacte de Sang/pacte_sang.tres" id="11_bao32"]
+[ext_resource type="Resource" uid="uid://bkdik8ma0ymav" path="res://cards/marteau_damne/marteau_damne.tres" id="12_fmleg"]
+[ext_resource type="Resource" uid="uid://crg8mdkjvdoeg" path="res://cards/refuge_ames/refuge_ames.tres" id="13_b0fpv"]
+[ext_resource type="Resource" uid="uid://std1emvkbbnc" path="res://cards/raz_de_nuit/raz_de_nuit.tres" id="14_2gov0"]
+
+[resource]
+script = ExtResource("2_qxeq3")
+cards = Array[ExtResource("1_360vx")]([ExtResource("2_qc502"), ExtResource("3_f58su"), ExtResource("4_8oeos"), ExtResource("5_p8r4n"), ExtResource("6_wc2mb"), ExtResource("7_nkqvi"), ExtResource("8_118at"), ExtResource("9_8gnqh"), ExtResource("10_ikbgg"), ExtResource("11_bao32"), ExtResource("12_fmleg"), ExtResource("13_b0fpv"), ExtResource("14_2gov0")])

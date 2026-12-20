@@ -1,0 +1,37 @@
+[gd_scene load_steps=11 format=3 uid="uid://drlqfbbxpvabl"]
+
+[ext_resource type="Script" path="res://scenes/enemy/enemy_action_picker.gd" id="1_3gq4o"]
+[ext_resource type="Script" path="res://enemies/gobelin/gobelin_attack_action.gd" id="2_6txbf"]
+[ext_resource type="Texture2D" uid="uid://b60japatohyoo" path="res://art/gobelin_knife.png" id="3_3ablr"]
+[ext_resource type="Script" path="res://enemies/gobelin/gobelin_block_action.gd" id="3_i5nww"]
+[ext_resource type="Script" path="res://custom_resources/intent.gd" id="4_ne00o"]
+[ext_resource type="AudioStream" uid="uid://bmds2sgjqc51q" path="res://art/sfx/gobelin_knife_acier_attack_1.mp3" id="5_hijb4"]
+[ext_resource type="AudioStream" uid="uid://dv1ghe4oqcp21" path="res://art/sfx/gobelin_knife_attack_1.mp3" id="7_17k5r"]
+[ext_resource type="Texture2D" uid="uid://gjumi0t20onb" path="res://art/gobelin_shield.png.png" id="7_vcv50"]
+
+[sub_resource type="Resource" id="Resource_5ccgy"]
+script = ExtResource("4_ne00o")
+number = "2x4"
+icon = ExtResource("3_3ablr")
+
+[sub_resource type="Resource" id="Resource_mjag0"]
+script = ExtResource("4_ne00o")
+number = ""
+icon = ExtResource("7_vcv50")
+
+[node name="GobelinEnemyAI" type="Node"]
+script = ExtResource("1_3gq4o")
+
+[node name="GobelinAttackAction" type="Node" parent="."]
+script = ExtResource("2_6txbf")
+intent = SubResource("Resource_5ccgy")
+sound = ExtResource("5_hijb4")
+type = 1
+chance_weight = 3.0
+
+[node name="GobelinBlockAction" type="Node" parent="."]
+script = ExtResource("3_i5nww")
+intent = SubResource("Resource_mjag0")
+sound = ExtResource("7_17k5r")
+type = 1
+chance_weight = 1.0

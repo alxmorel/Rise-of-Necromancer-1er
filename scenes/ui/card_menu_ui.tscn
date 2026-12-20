@@ -1,0 +1,163 @@
+[gd_scene load_steps=11 format=3 uid="uid://dhble7y3ww8gs"]
+
+[ext_resource type="Script" path="res://scenes/ui/card_menu_ui.gd" id="1_22nc8"]
+[ext_resource type="Script" path="res://characters/warrior/cards/warrior_axe_attack.gd" id="2_55b7p"]
+[ext_resource type="PackedScene" uid="uid://10hxeb5ic6pa" path="res://scenes/ui/card_visuals.tscn" id="3_d6py2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6vvwo"]
+font_size = 24
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.0784314)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g8fp5"]
+bg_color = Color(0.764758, 0, 0.233926, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.227451)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jntla"]
+bg_color = Color(1, 0.269822, 0.493171, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.227451)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_otw0a"]
+bg_color = Color(1, 0, 0.305882, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.227451)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_isf6a"]
+bg_color = Color(0.203601, 0.595041, 0.381276, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.227451)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7u65h"]
+bg_color = Color(0.296128, 1, 0.615616, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.227451)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ql7mf"]
+bg_color = Color(0.204517, 0.757969, 0.453542, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 0.227451)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
+
+[node name="CardMenuUI" type="CenterContainer"]
+offset_right = 120.0
+offset_bottom = 160.0
+size_flags_horizontal = 3
+script = ExtResource("1_22nc8")
+card = ExtResource("2_55b7p")
+
+[node name="Visuals" parent="." instance=ExtResource("3_d6py2")]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 2
+
+[node name="CountLabel" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -9.0
+offset_top = -109.0
+offset_right = 8.0
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+label_settings = SubResource("LabelSettings_6vvwo")
+horizontal_alignment = 2
+
+[node name="buttons" type="Control" parent="."]
+layout_mode = 2
+
+[node name="RemoveButton" type="Button" parent="buttons"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+offset_left = -83.0
+offset_top = -101.0
+offset_right = -53.0
+offset_bottom = -71.0
+tooltip_text = "Retirer la carte du deck"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_g8fp5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jntla")
+theme_override_styles/normal = SubResource("StyleBoxFlat_otw0a")
+text = "-"
+
+[node name="AddButton" type="Button" parent="buttons"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+offset_left = -83.0
+offset_top = -101.0
+offset_right = -53.0
+offset_bottom = -71.0
+tooltip_text = "Ajouter la carte au deck"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_isf6a")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7u65h")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ql7mf")
+text = "+"
+
+[connection signal="gui_input" from="Visuals" to="." method="_on_visuals_gui_input"]
+[connection signal="mouse_entered" from="Visuals" to="." method="_on_visuals_mouse_entered"]
+[connection signal="mouse_exited" from="Visuals" to="." method="_on_visuals_mouse_exited"]

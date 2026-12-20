@@ -1,0 +1,50 @@
+[gd_scene load_steps=15 format=3 uid="uid://c78hgvnr4srju"]
+
+[ext_resource type="Script" path="res://scenes/enemy/enemy_action_picker.gd" id="1_8t34y"]
+[ext_resource type="Script" path="res://enemies/spider/spider_attack_action.gd" id="2_outbl"]
+[ext_resource type="Script" path="res://enemies/spider/spider_block_action.gd" id="3_mwab4"]
+[ext_resource type="Texture2D" uid="uid://brktkhg27i0qy" path="res://art/sword_intent.png" id="3_s88mj"]
+[ext_resource type="Script" path="res://enemies/spider/spider_mega_block_action.gd" id="4_sur3o"]
+[ext_resource type="Script" path="res://custom_resources/intent.gd" id="4_vrwnn"]
+[ext_resource type="AudioStream" uid="uid://cewpmjbqj4f3q" path="res://art/sfx/rock_smash.mp3" id="5_h7n67"]
+[ext_resource type="Texture2D" uid="uid://b1ch7neg865pp" path="res://art/shield30px.png" id="6_v7ekm"]
+[ext_resource type="AudioStream" uid="uid://b1xtjhpdf5nha" path="res://art/sfx/stone_sliding_shield.mp3" id="8_a2fa5"]
+[ext_resource type="Texture2D" uid="uid://bmdq0rt1moq3e" path="res://art/mega_shield.png" id="8_vbvw3"]
+[ext_resource type="AudioStream" uid="uid://cl5x38bgddlgn" path="res://art/sfx/mega_stone_sliding_shield.mp3" id="11_yyrig"]
+
+[sub_resource type="Resource" id="Resource_d8ade"]
+script = ExtResource("4_vrwnn")
+number = "7"
+icon = ExtResource("3_s88mj")
+
+[sub_resource type="Resource" id="Resource_54p5w"]
+script = ExtResource("4_vrwnn")
+number = ""
+icon = ExtResource("6_v7ekm")
+
+[sub_resource type="Resource" id="Resource_hm684"]
+script = ExtResource("4_vrwnn")
+number = ""
+icon = ExtResource("8_vbvw3")
+
+[node name="SpiderEnemyAI" type="Node"]
+script = ExtResource("1_8t34y")
+
+[node name="AttackAction" type="Node" parent="."]
+script = ExtResource("2_outbl")
+intent = SubResource("Resource_d8ade")
+sound = ExtResource("5_h7n67")
+type = 1
+chance_weight = 1.0
+
+[node name="BlockAction" type="Node" parent="."]
+script = ExtResource("3_mwab4")
+intent = SubResource("Resource_54p5w")
+sound = ExtResource("8_a2fa5")
+type = 1
+chance_weight = 1.0
+
+[node name="MegaBlockAction" type="Node" parent="."]
+script = ExtResource("4_sur3o")
+intent = SubResource("Resource_hm684")
+sound = ExtResource("11_yyrig")

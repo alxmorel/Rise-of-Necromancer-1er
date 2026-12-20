@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bo7sl7uutmfye"
+path="res://.godot/imported/Goblins at Dawn.mp3-b32c27e1d01fef55ec2e730c0e3022fe.mp3str"
+
+[deps]
+
+source_file="res://art/sfx/Goblins at Dawn.mp3"
+dest_files=["res://.godot/imported/Goblins at Dawn.mp3-b32c27e1d01fef55ec2e730c0e3022fe.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
