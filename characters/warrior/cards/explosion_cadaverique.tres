@@ -9,7 +9,7 @@
 script = ExtResource("2_gs53x")
 explosion_effect_scene = ExtResource("1_bgbk4")
 id = "explosion_cadaverique"
-title = "Explosio Morte"
+title = "Explosion Morte"
 type = 0
 rarity = 2
 target = 2
@@ -20,5 +20,5 @@ current_xp = 0
 xp_to_next_level = 100
 times_played = 0
 icon = ExtResource("1_438ty")
-tooltip_text = "[center]Fait exploser un cadavre sur le champ de bataille, projetant des fragments sur les ennemis alentours leur infligeant [color=\"E4080A\"]5[/color] dégâts."
+tooltip_text = "[center]Fait exploser un cadavre : inflige [color=\"E4080A\"]5[/color] dégâts à tous les ennemis.[/center]"
 sound = ExtResource("3_08l8k")

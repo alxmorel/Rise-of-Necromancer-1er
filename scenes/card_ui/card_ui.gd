@@ -6,6 +6,9 @@ signal reparent_requested(which_card_ui: CardUI)
 const BASE_STYLEBOX := preload("res://scenes/card_ui/card_base_stylebox.tres")
 const DRAG_STYLEBOX := preload("res://scenes/card_ui/card_dragging_stylebox.tres")
 const HOVER_STYLEBOX := preload("res://scenes/card_ui/card_hover_stylebox.tres")
+const HOVER_SCALE := 1.6
+const HOVER_LIFT := 45.0
+const HOVER_DURATION := 0.12
 
 @export var card: Card : set = _set_card
 @export var char_stats: CharacterStats : set = _set_char_stats
@@ -19,6 +22,7 @@ const HOVER_STYLEBOX := preload("res://scenes/card_ui/card_hover_stylebox.tres")
 var original_index := 0
 var parent: Control
 var tween: Tween
+var hover_tween: Tween
 var playable := true : set = _set_playable
 var disabled := false
 
@@ -38,6 +42,20 @@ func animate_to_position(new_position: Vector2, duration: float) -> void:
 	tween = create_tween().set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, "global_position", new_position, duration)
 	
+## Agrandit la carte au survol pour lire son texte (grossit vers le haut)
+func set_hover_zoom(enabled: bool) -> void:
+	if not is_node_ready():
+		return
+	if hover_tween and hover_tween.is_running():
+		hover_tween.kill()
+
+	z_index = 10 if enabled else 0
+	card_visuals.pivot_offset = Vector2(card_visuals.size.x / 2, card_visuals.size.y)
+	hover_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	hover_tween.tween_property(card_visuals, "scale", Vector2.ONE * (HOVER_SCALE if enabled else 1.0), HOVER_DURATION)
+	hover_tween.tween_property(card_visuals, "position:y", -HOVER_LIFT if enabled else 0.0, HOVER_DURATION)
+
+
 func play() -> void:
 	if not card:
 		return

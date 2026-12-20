@@ -17,7 +17,9 @@ se déclenchent dans les hautes herbes.
 | Se déplacer | ZQSD (WASD en QWERTY) ou flèches |
 | Parler à un PNJ | Espace |
 | Jouer une carte | Glisser la carte vers le centre de l'écran, puis viser un ennemi si la carte a une cible |
+| Lire une carte | Survoler la carte dans la main (elle s'agrandit) ; clic sur une carte dans les vues de deck |
 | Annuler une carte | Clic droit, ou ramener la souris sur la main |
+| Plein écran / fenêtré | F11 ou Alt+Entrée (ou bouton du menu principal) |
 
 ## Règles en bref
 

@@ -34,8 +34,11 @@ func update_card_display() -> void:
 	cost.text = str(card.cost)
 	icon.texture = card.icon
 	title_label.text = card.title
-	bg_title.modulate= card.RARITY_COLORS[card.rarity]
-	panel.modulate = card.RARITY_COLORS[card.rarity]
+	# La rareté colore le cadre et le titre ; le texte reste sur fond sombre pour la lisibilité
+	var rarity_color: Color = card.RARITY_COLORS[card.rarity]
+	panel.modulate = rarity_color
+	title_label.label_settings = title_label.label_settings.duplicate()
+	title_label.label_settings.font_color = rarity_color.lightened(0.55)
 	tooltip_label.text = card.tooltip_text
 	level_label.text = "Niv. %d" % card.level
 	type_label.text = _get_type_text(card.type)
