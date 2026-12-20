@@ -11,7 +11,7 @@ metadata={
 
 [deps]
 
-source_file="res://nuage.png"
+source_file="res://art/nuage.png"
 dest_files=["res://.godot/imported/nuage.png-ebcc96b6c8c07a26cbb15b7a9f0cb8f0.s3tc.ctex"]
 
 [params]

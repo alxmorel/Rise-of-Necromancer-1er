@@ -10,43 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b3yhe2p8gh44c" path="res://art/exclamation_mark-1.png.png" id="6_shq7b"]
 [ext_resource type="Script" path="res://scenes/ui/dialogue_box.gd" id="8_gh6tp"]
 [ext_resource type="PackedScene" uid="uid://hwi6faj1n33a" path="res://scenes/ui/dialogue_options.tscn" id="11_y2nvj"]
-
-[sub_resource type="GDScript" id="GDScript_2n3of"]
-script/source = "extends Area2D
-
-signal room_transition_requested(target_scene: String, spawn_point: String)
-
-@export_file(\"*.tscn\") var target_scene: String  # Pour sélectionner la scène cible dans l'éditeur
-@export var target_spawn_point: String = \"SpawnPoint\"  # Nom du point de spawn dans la scène cible
-
-enum TransitionDirection { UP, DOWN, LEFT, RIGHT }
-@export var transition_direction: TransitionDirection
-
-func _ready():
-	body_entered.connect(_on_body_entered)
-
-func _on_body_entered(body: Node2D):
-	print(\"AHAHAHAHAH\")
-	if body.is_in_group(\"player_rpg\"):
-		if target_scene:
-			var direction = get_direction_vector()
-			room_transition_requested.emit(target_scene, direction, target_spawn_point)
-
-
-# Convertir l'enum en Vector2
-func get_direction_vector() -> Vector2:
-	match transition_direction:
-		TransitionDirection.UP:
-			return Vector2.UP
-		TransitionDirection.DOWN:
-			return Vector2.DOWN
-		TransitionDirection.LEFT:
-			return Vector2.LEFT
-		TransitionDirection.RIGHT:
-			return Vector2.RIGHT
-		_:
-			return Vector2.UP  # Direction par défaut
-"
+[ext_resource type="Script" uid="uid://dci0614fqcngy" path="res://scenes/portals/room_portal.gd" id="room_portal_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gf5ha"]
 size = Vector2(90.9962, 15.7438)
@@ -209,7 +173,7 @@ position = Vector2(225.781, 634.723)
 position = Vector2(17.7921, 643.979)
 collision_layer = 0
 collision_mask = 8
-script = SubResource("GDScript_2n3of")
+script = ExtResource("room_portal_script")
 target_scene = "res://scenes/ui/map/school/school_room_cour_exterieur.tscn"
 target_spawn_point = "SpawnPointShop"
 transition_direction = 3
